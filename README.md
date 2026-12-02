@@ -1,6 +1,6 @@
 # BIBBAG Angebotsrechner (Prototyp)
 
-Web-App, die aus Modell, Farbe, Menge, Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet. Es gibt drei Ansichten (Kunde, Vertrieb, Admin). Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch.
+Web-App, die aus einer oder mehreren Positionen (je Modell, Farbe, Menge), Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet und als PDF ausgibt. Es gibt drei Ansichten (Kunde, Vertrieb, Admin). Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch.
 
 Die Berechnung ist deterministisch und läuft im Code (`src/calc.js`). Eine KI schätzt keine Preise.
 
@@ -12,7 +12,7 @@ Die Berechnung ist deterministisch und läuft im Code (`src/calc.js`). Eine KI s
 | `src/calc.js` | Rechenkern: Mengenstaffel, Druck, Schablonen, Karton und Palette, MwSt., Reverse Charge, Währung, Marge |
 | `src/config.js` | Öffentliche Standardkonfiguration: Warenliste, Netto-Listenpreise, Staffeln, Länder, Konditionen |
 | `src/app.html` | Oberfläche (Vorlage) |
-| `test/test.js` | Testfälle: Rechenbeispiel aus dem Pflichtenheft, Grenzfälle 100, 216, 217 und 10'000 Stück, AT-Reverse-Charge, CHF |
+| `test/test.js` | 33 Testfälle: Rechenbeispiel aus dem Pflichtenheft, Mischbestellung, Grenzfälle 100, 216, 217 und 10'000 Stück, AT-Reverse-Charge, CHF |
 | `seed/costs.example.json` | **Fiktive** Einkaufspreise für Tests |
 | `build.py` | Baut `index.html` |
 
@@ -27,6 +27,9 @@ Das Repository ist öffentlich. Echte Herstellkosten deshalb nur lokal in `seed/
 
 ## Rechenregeln
 
+- **Mehrere Modelle pro Angebot:** Jede Position hat Modell, Farbe und Menge. Die Mengenstaffel richtet sich standardmäßig nach der Gesamtmenge aller Positionen (umstellbar im Admin auf „Menge je Position“). Mindest- und Höchstmenge gelten für das ganze Angebot. Ein Logo gilt für alle Taschen, Schablonen fallen deshalb einmal pro Angebot an.
+- Transport bei Mischbestellungen: Die Kartons je Modell werden anteilig auf Paletten gerechnet, die Summe wird aufgerundet.
+- **PDF:** Wird im Browser mit jsPDF erzeugt. Auf einer eigenen Website (z. B. GitHub Pages) startet der Download direkt; in claude.ai braucht er die Freigabe `downloads`.
 - Die Basis sind **Netto-Listenpreise** je Artikel, gepflegt im Admin. Die Shop-Preise enthalten MwSt. und sind keine Grundlage für die Kalkulation.
 - Taschen: Stückpreis = Listenpreis × (1 − Staffelrabatt − Sonderrabatt), auf Cent bzw. Rappen gerundet, danach × Menge.
 - Der Sonderrabatt kann nur vom Vertrieb gesetzt werden und ist im Admin nach oben begrenzt.

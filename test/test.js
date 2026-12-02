@@ -21,5 +21,15 @@ eq('AT RC', calc(DEFAULT_CFG, costs, { sku: 'BB08', qty: 500, country: 'AT', vat
 r = calc(DEFAULT_CFG, costs, { sku: 'BB02M', qty: 1000, print: true, colors: 2, positions: 1, country: 'CH' });
 eq('CH Stück CHF', r.lines[0].unit, 27.62); eq('CH Währung', r.currency, 'CHF'); console.log('CH netto', r.net, 'brutto', r.gross);
 // Sonderrabatt gedeckelt
-r = calc(DEFAULT_CFG, costs, { sku: 'BB02M', qty: 1000, country: 'DE', extraDisc: 15 }); eq('Deckel', r.disc, 40);
+r = calc(DEFAULT_CFG, costs, { sku: 'BB02M', qty: 1000, country: 'DE', extraDisc: 15 }); eq('Deckel', r.lines[0].disc, 40);
+// Mischbestellung: 500 × 4everyone + 500 × 4beginners, Staffel nach Gesamtmenge (1000 -> 30 %), 1 Farbe, DE
+r = calc(DEFAULT_CFG, costs, { items: [{ sku: 'BB02M', color: 'schwarz', qty: 500 }, { sku: 'BB08', color: 'grau', qty: 500 }], print: true, colors: 1, positions: 1, country: 'DE' });
+eq('Mix Rabatt', r.lines.map(l => l.disc).slice(0, 2), [30, 30]); eq('Mix 4everyone', r.lines[0].total, 14690); eq('Mix 4beginners', r.lines[1].total, 11750);
+eq('Mix Druck', r.lines[2].total, 250); eq('Mix Schablone', r.lines[3].total, 50); eq('Mix Kartons', r.cartons, 56); eq('Mix Paletten', r.pallets, 5); eq('Mix Netto', r.net, 27540);
+// Staffel je Position
+r = calc({ ...DEFAULT_CFG, tierBasis: 'position' }, costs, { items: [{ sku: 'BB02M', qty: 500 }, { sku: 'BB08', qty: 500 }], country: 'DE' });
+eq('Staffel je Position', r.lines[0].disc, 25);
+// Mindestmenge gilt für das ganze Angebot
+eq('Min gesamt', calc(DEFAULT_CFG, costs, { items: [{ sku: 'BB02M', qty: 60 }, { sku: 'BB08', qty: 60 }], country: 'DE' }).errors, []);
+eq('Leere Menge', calc(DEFAULT_CFG, costs, { items: [{ sku: 'BB02M', qty: '' }], country: 'DE' }).errors, ['qty']);
 process.exit(fail ? 1 : 0);

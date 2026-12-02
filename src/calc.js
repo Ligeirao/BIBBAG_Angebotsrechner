@@ -1,57 +1,72 @@
 // ===== BIBBAG Rechenkern (deterministisch, ohne KI) =====
+// Eingabe: { items:[{sku,color,qty}], print, colors, positions, country, vatId, extraDisc }
+// Mengenstaffel: cfg.tierBasis = 'total' (Gesamtmenge aller Positionen, Standard) oder 'position'
 const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 function tierFor(tiers, qty, key) {
-  let hit = null;
-  for (const t of [...tiers].sort((a, b) => a.from - b.from)) if (qty >= t.from) hit = t;
-  return hit ? Number(hit[key]) : (tiers.length ? Number([...tiers].sort((a, b) => a.from - b.from)[0][key]) : 0);
+  const s = [...tiers].sort((a, b) => a.from - b.from);
+  let hit = s[0] || null;
+  for (const t of s) if (qty >= t.from) hit = t;
+  return hit ? Number(hit[key]) : 0;
 }
 function calc(cfg, costs, inp) {
-  const res = { errors: [], warnings: [], lines: [] };
-  const p = cfg.products.find(x => x.sku === inp.sku && x.active);
+  const res = { errors: [], warnings: [], lines: [], cartonHints: [] };
+  const items = Array.isArray(inp.items) ? inp.items : [{ sku: inp.sku, color: inp.color, qty: inp.qty }];
   const c = cfg.countries.find(x => x.code === inp.country);
-  const qty = Number(inp.qty);
-  if (!p) res.errors.push('product');
+  const prods = items.map(it => cfg.products.find(x => x.sku === it.sku && x.active));
+  const qtys = items.map(it => Number(it.qty));
+  if (!items.length || prods.some(p => !p)) res.errors.push('product');
   if (!c) res.errors.push('country');
-  if (!Number.isInteger(qty) || qty <= 0) res.errors.push('qty');
-  else if (qty < cfg.qtyMin) res.errors.push('qtyMin');
-  else if (qty > cfg.qtyMax) res.errors.push('qtyMax');
+  if (qtys.some(q => !Number.isInteger(q) || q <= 0)) res.errors.push('qty');
+  const total = qtys.reduce((s, q) => s + (Number.isFinite(q) ? q : 0), 0);
+  if (!res.errors.includes('qty')) {
+    if (total < cfg.qtyMin) res.errors.push('qtyMin');
+    else if (total > cfg.qtyMax) res.errors.push('qtyMax');
+  }
   const cols = inp.print ? Number(inp.colors) : 0;
   const pos = inp.print ? Number(inp.positions) : 0;
   if (inp.print && (!Number.isInteger(cols) || cols < 1 || cols > cfg.maxColors)) res.errors.push('colors');
   if (inp.print && (!Number.isInteger(pos) || pos < 1 || pos > cfg.maxPositions)) res.errors.push('positions');
   const extra = Math.max(0, Math.min(Number(inp.extraDisc) || 0, cfg.maxExtraDisc));
   if ((Number(inp.extraDisc) || 0) > cfg.maxExtraDisc) res.warnings.push('extraCapped');
+  res.totalQty = total;
   if (res.errors.length) return res;
 
   const rate = Number(c.rate) || 1;
-  const tierDisc = tierFor(cfg.bagTiers, qty, 'disc');
-  const disc = tierDisc + extra;
-  const unitEUR = r2(p.listNet * (1 - disc / 100));
-  const printUnitEUR = inp.print ? r2(tierFor(cfg.printTiers, qty, 'price') * cols * pos) : 0;
-  const setups = cols * pos;
-  const cartons = Math.ceil(qty / p.perCarton);
-  const pallets = Math.ceil(cartons / p.cartonsPerPallet);
-  if (qty % p.perCarton) res.warnings.push('cartonRound');
+  const byPos = cfg.tierBasis === 'position';
+  const L = (o, unitE) => { const unit = r2(unitE * rate); res.lines.push({ ...o, unit, total: r2(unit * o.qty), unitEUR: unitE }); };
 
-  // Zeilen in Anzeigewährung: Stückpreis erst umrechnen und auf Rappen/Cent runden, dann × Menge
-  const L = (key, q, unitE) => { const unit = r2(unitE * rate); res.lines.push({ key, qty: q, unit, total: r2(unit * q), unitEUR: unitE }); };
-  L('bags', qty, unitEUR);
-  if (inp.print) { L('print', qty, printUnitEUR); L('setup', setups, Number(cfg.setupPrice)); }
-  L('transport', pallets, Number(c.pallet));
+  let cartons = 0, palletUse = 0;
+  items.forEach((it, i) => {
+    const p = prods[i], q = qtys[i];
+    const tierDisc = tierFor(cfg.bagTiers, byPos ? q : total, 'disc');
+    const disc = tierDisc + extra;
+    L({ key: 'bags', qty: q, sku: p.sku, name: p.name, color: it.color, disc, tierDisc }, r2(p.listNet * (1 - disc / 100)));
+    const ca = Math.ceil(q / p.perCarton);
+    cartons += ca; palletUse += ca / p.cartonsPerPallet;
+    if (q % p.perCarton) res.cartonHints.push({ i, name: p.name, perCarton: p.perCarton, suggested: ca * p.perCarton });
+  });
+  if (res.cartonHints.length) res.warnings.push('cartonRound');
+  const pallets = Math.ceil(palletUse - 1e-9);
+  const setups = cols * pos;
+  if (inp.print) {
+    L({ key: 'print', qty: total, colors: cols, positions: pos }, r2(tierFor(cfg.printTiers, total, 'price') * cols * pos));
+    L({ key: 'setup', qty: setups }, Number(cfg.setupPrice));
+  }
+  L({ key: 'transport', qty: pallets, cartons }, Number(c.pallet));
 
   const net = r2(res.lines.reduce((s, l) => s + l.total, 0));
   const rc = !!(c.rc && inp.vatId && String(inp.vatId).trim());
   const vatRate = rc ? 0 : Number(c.vat);
   const vat = r2(net * vatRate / 100);
-  Object.assign(res, { currency: c.currency, rate, listNet: p.listNet, tierDisc, extraDisc: extra, disc, unitEUR,
-    cartons, pallets, suggestedQty: cartons * p.perCarton, net, vatRate, vat, gross: r2(net + vat), reverseCharge: rc });
+  Object.assign(res, { currency: c.currency, rate, extraDisc: extra, cartons, pallets, net, vatRate, vat,
+    gross: r2(net + vat), reverseCharge: rc, tierQty: byPos ? null : total });
 
-  // Intern: Marge immer in EUR
-  if (costs && costs.products && costs.products[p.sku] != null) {
+  // Intern: Marge immer in EUR; nur wenn für alle Modelle Kosten vorliegen
+  if (costs && costs.products && prods.every(p => costs.products[p.sku] != null)) {
     const revEUR = r2(res.lines.reduce((s, l) => s + r2(l.unitEUR * l.qty), 0));
     const k = {
-      bags: r2(qty * costs.products[p.sku]),
-      print: inp.print ? r2(qty * cols * pos * costs.printCost) : 0,
+      bags: r2(items.reduce((s, it, i) => s + qtys[i] * costs.products[prods[i].sku], 0)),
+      print: inp.print ? r2(total * cols * pos * costs.printCost) : 0,
       setup: inp.print ? r2(setups * costs.setupCost) : 0,
       transport: r2(pallets * ((costs.palletCost || {})[c.code] ?? 0)),
     };
