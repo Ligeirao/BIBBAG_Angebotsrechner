@@ -4,5 +4,6 @@ root = Path(__file__).parent
 s = (root / "src/app.html").read_text(encoding="utf-8")
 s = s.replace("/*CALC*/", (root / "src/calc.js").read_text(encoding="utf-8"))
 s = s.replace("/*CONFIG*/", (root / "src/config.js").read_text(encoding="utf-8"))
+s = s.replace("/*LOGO*/", (root / "src/logo.js").read_text(encoding="utf-8"))
 (root / "index.html").write_text(s, encoding="utf-8")
 print("index.html gebaut")

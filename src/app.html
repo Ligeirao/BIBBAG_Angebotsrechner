@@ -1,72 +1,79 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIBBAG Angebotsrechner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap">
 <style>
-/* VOICE: sachlich, klar – ein Werkzeug für Vertrieb und Kunden
+/* VOICE: wie der BIBBAG-Shop – klar, freundlich, schwarz auf weiss
    IDEA: ein Angebotsblatt aus Papier, das sich beim Tippen selbst ausfüllt
-   PICTURE: das Angebotsblatt mit der grossen Summe; kleine schwarze Tasche mit Logofarben-Punkten
-   COLOUR/TYPE: weiss + tiefschwarz (die Taschen sind schwarz), ein Signalrot; Archivo + Inter
-   LAYOUT: Eingaben links in einer Spalte, Blatt rechts; unter 860px gestapelt */
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#121212);--paper:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1efec);--mute:light-dark(#6b6762,#a29d97);--line:light-dark(#e2ded8,#333);--red:#e5322d;--ok:light-dark(#1d7a46,#5cc98a);--warn:light-dark(#a35a00,#f0a542);--field:light-dark(#fff,#242424)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   PICTURE: das Angebotsblatt mit BIBBAG-Logo und grosser Summe
+   COLOUR/TYPE: Weiss, Schwarz, Schiefergrau #4a545b, Rot #c20017 nur als Akzent; Inter wie bibbag.de
+   LAYOUT: schwarzer Balken, Logo-Kopf, Eingaben links, Blatt rechts, schwarzer Footer; unter 860px gestapelt */
+:root{color-scheme:light;--bg:#f9f9f9;--paper:#fff;--ink:#000;--mute:#4a545b;--line:#e3e3e3;--red:#c20017;--ok:#1d7a46;--warn:#a35a00;--field:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:22px}h3{font-size:17px;margin:22px 0 8px}
-.top{background:#141414;color:#f1efec;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.brand{font:700 20px Archivo,sans-serif;letter-spacing:.02em}.brand b{color:var(--red)}
-.seg{display:inline-flex;border:1px solid #444;border-radius:999px;padding:3px;gap:2px}
-.seg button{background:none;border:0;color:#cfcac4;font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
-.seg button[aria-pressed=true]{background:#f1efec;color:#141414}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:24px}h3{font-size:17px;margin:22px 0 8px}
+.bar{background:#000;color:#fff;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+.top{background:#fff;padding:16px max(4vw,16px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;border-bottom:1px solid var(--line)}
+.top img{height:40px;width:auto;display:block}
+.top .ttl{font-size:15px;color:var(--mute);border-left:1px solid var(--line);padding-left:16px}
+.seg{display:inline-flex;border:1px solid #000;border-radius:999px;padding:3px;gap:2px;background:#fff}
+.seg button{background:none;border:0;color:#000;font:500 14px Inter,sans-serif;padding:7px 15px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
 .sp{flex:1}
-.note{font-size:13px;color:var(--mute);padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
-main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 60px}
-.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+.note{font-size:13px;color:var(--mute);padding:10px max(4vw,16px);background:#fff;border-bottom:1px solid var(--line)}
+main{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 64px}
+.grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-label{display:block;font-size:14px;font-weight:500;margin:14px 0 5px}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid #ccc;border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:90px}
-input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid #000;outline-offset:2px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:16px;cursor:pointer}.chk input{width:22px;height:22px;min-height:0}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:16px;cursor:pointer}.chk input{width:22px;height:22px;min-height:0;accent-color:#000}
 .hint{font-size:13px;color:var(--mute);margin-top:5px}
-.btn{font:600 15px Inter,sans-serif;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
-.btn.alt{background:transparent;color:var(--ink)}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn{font:500 15px Inter,sans-serif;border-radius:999px;padding:11px 22px;min-height:44px;cursor:pointer;border:1px solid #000;background:#000;color:#fff}
+.btn.alt{background:#fff;color:#000}.btn.red{background:#000;border-color:#000;color:#fff}
+.btn:hover:not(:disabled){opacity:.85}.btn:disabled{opacity:.35;cursor:not-allowed}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.sheet{background:var(--paper);border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.35);padding:clamp(20px,3vw,36px)}
-.shead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.sheet{background:var(--paper);border-radius:16px;box-shadow:0 2px 24px rgba(0,0,0,.08);padding:clamp(20px,3vw,36px)}
+.shead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:16px}
+.shead img{height:30px;width:auto;display:block;margin-bottom:12px}
 .shead small{display:block;color:var(--mute);font-size:13px}
-.big{font:700 clamp(36px,6vw,56px)/1 Archivo,sans-serif;margin:18px 0 4px;white-space:nowrap}
+.shead .r{text-align:right}
+.big{font:700 clamp(36px,6vw,54px)/1 Inter,sans-serif;margin:18px 0 4px;white-space:nowrap;letter-spacing:-.02em}
 .sub{color:var(--mute);font-size:14px}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
 th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;border-bottom:1px solid var(--line);padding:6px 6px}
 td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tot td{border:0;padding:4px 6px}.tot .g td{font-weight:700;font-size:17px;border-top:2px solid var(--ink);padding-top:10px}
-.msg{border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
-.msg.e{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--ink)}
-.msg.w{background:color-mix(in srgb,var(--warn) 14%,transparent)}
-.msg.i{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.int{margin-top:22px;border:2px dashed var(--line);border-radius:8px;padding:16px}
+.tot td{border:0;padding:4px 6px}.tot .g td{font-weight:700;font-size:17px;border-top:2px solid #000;padding-top:10px}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.msg.e{background:#fdecee;color:var(--red)}
+.msg.w{background:#fff6e6}
+.msg.i{background:#f1f1f1}
+.int{margin-top:22px;border:2px dashed #ccc;border-radius:12px;padding:16px}
 .int h3{margin-top:0;color:var(--red)}
 .meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ok)}
 .meter.low i{background:var(--red)}
-.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tiers span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px}.tiers span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tiers span{font-size:12px;font-weight:700;border:1px solid #000;border-radius:50px;padding:3px 10px}.tiers span.on{background:#000;color:#fff}
 .scroll{overflow-x:auto}
-.ed table{font-size:14px;margin-top:6px}.ed td{padding:4px}.ed input{min-height:38px;padding:6px 8px;font-size:15px}.ed input[type=checkbox]{width:20px;height:20px;min-height:0}
+.ed table{font-size:14px;margin-top:6px}.ed td{padding:4px}.ed input{min-height:38px;padding:6px 8px;font-size:15px}.ed input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#000}
 .x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
-.item{border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;margin-bottom:12px;background:var(--paper)}.ihead{display:flex;justify-content:space-between;align-items:center;min-height:40px}.ihead b{font-family:Archivo,sans-serif}
-.card{background:var(--paper);border-radius:6px;padding:18px 20px;margin-bottom:18px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.item{border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-bottom:12px;background:#fff}.ihead{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 24px rgba(0,0,0,.06);padding:18px 20px;margin-bottom:18px}
+foot,footer{display:block;background:#000;color:#fff;padding:28px max(4vw,16px);font-size:14px}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer b{font-size:16px}footer span{color:#ccc}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 [hidden]{display:none!important}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){.top img{height:32px}.top .ttl{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="bar">BIBBAG® · <span id="tBar">Angebote für Shops, Unternehmen und Marketingabteilungen</span></div>
 <header class="top">
-  <div class="brand">BIBBAG <b>·</b> <span id="tTitle">Angebotsrechner</span></div>
+  <img id="logoTop" alt="BIBBAG">
+  <div class="ttl" id="tTitle">Angebotsrechner</div>
   <div class="sp"></div>
   <div class="seg" id="roles" role="group" aria-label="Rolle"></div>
   <div class="seg" id="langs" role="group" aria-label="Sprache"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
@@ -86,13 +93,15 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
   </section>
   <section id="vAdmin" hidden></section>
 </main>
+<footer><div class="in" id="foot"></div></footer>
 <div class="toast" id="toast"></div>
 <script>
 {
 /*CALC*/
 /*CONFIG*/
+/*LOGO*/
 const T = {
- de:{title:'Angebotsrechner',kunde:'Kunde',vertrieb:'Vertrieb',admin:'Admin',
+ de:{title:'Angebotsrechner',bar:'Angebote für Shops, Unternehmen und Marketingabteilungen',kunde:'Kunde',vertrieb:'Vertrieb',admin:'Admin',
   proto:'Prototyp: Die Rollen werden hier zum Testen umgeschaltet. Einkaufspreise liegen in einem geschützten Datenbereich und sind nur für Editoren lesbar.',
   model:'Modell',color:'Farbe',qty:'Menge (Stück)',print:'Logo im Siebdruck',colors:'Anzahl Logofarben',positions:'Druckpositionen',posHint:'z. B. Vorder- und Rückseite = 2. Pro Farbe und Position eine Schablone.',
   country:'Lieferland',extra:'Sonderrabatt (%)',extraHint:'Zusätzlich zur Mengenstaffel, max. {m} %.',cust:'Kundendaten',company:'Firma',contact:'Ansprechpartner',email:'E-Mail',street:'Strasse, Nr.',city:'PLZ, Ort',vatId:'USt-IdNr. / UID',
@@ -111,7 +120,7 @@ const T = {
   f_name:'Firmenname',f_address:'Adresse',f_email:'E-Mail',f_phone:'Telefon',f_validityDays:'Gültigkeit (Tage)',f_payDE:'Zahlung DE',f_payEN:'Zahlung EN',f_leadDE:'Lieferzeit DE',f_leadEN:'Lieferzeit EN',f_legalDE:'Rechtliche Hinweise DE',f_legalEN:'Rechtliche Hinweise EN',
   k_printCost:'Druck Einkauf je Farbe/Position/Stück',k_setupCost:'Schablone Einkauf',k_pallet:'Palette Einkauf {c}',k_prod:'Herstellkosten {n}',
   p_terms:'Konditionen',p_pay:'Zahlung',p_lead:'Lieferzeit',p_validity:'Dieses Angebot ist gültig bis {d}.',p_cfg:'Kalkulationsbasis v{v}',p_for:'Angebot für'},
- en:{title:'Quote calculator',kunde:'Customer',vertrieb:'Sales',admin:'Admin',
+ en:{title:'Quote calculator',bar:'Quotations for shops, companies and marketing teams',kunde:'Customer',vertrieb:'Sales',admin:'Admin',
   proto:'Prototype: switch roles here for testing. Purchase prices are kept in a protected data area that only editors can read.',
   model:'Model',color:'Colour',qty:'Quantity (pcs)',print:'Screen-printed logo',colors:'Logo colours',positions:'Print positions',posHint:'e.g. front and back = 2. One screen per colour and position.',
   country:'Delivery country',extra:'Special discount (%)',extraHint:'On top of volume pricing, max. {m} %.',cust:'Customer details',company:'Company',contact:'Contact person',email:'Email',street:'Street, no.',city:'Postcode, city',vatId:'VAT ID',
@@ -159,10 +168,6 @@ const lineText = (l, r) => {
 };
 const msgText = (k, r) => t(k, {min:num(S.cfg.qtyMin), max:num(S.cfg.qtyMax), mc:S.cfg.maxColors, mp:S.cfg.maxPositions, m:S.cfg.maxExtraDisc, list:(r?.cartonHints||[]).map(h => `${h.name} ${num(h.suggested)}`).join(', '), mm:S.cfg.minMarginPct});
 
-function bagSvg(n) {
-  const dots = Array.from({length:Math.min(n,6)}, (_, i) => `<circle cx="${40 + (i - (Math.min(n,6)-1)/2) * 9}" cy="56" r="3.6" fill="${['#e5322d','#f1efec','#4fb3e8','#f5c400','#5cc98a','#c77dff'][i]}"/>`).join('');
-  return `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M28 24c0-9 5-14 12-14s12 5 12 14" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M14 24h52l5 48H9z" fill="#141414"/><path d="M14 24h52l1 6H13z" fill="#2c2c2c"/>${dots}</svg>`;
-}
 
 function renderForm() {
   const c = S.cfg, i = S.inp, sales = S.role !== 'kunde', tq = tierQtyNow();
@@ -225,7 +230,7 @@ function renderSheet() {
       } else body += `<div class="int"><h3>${t('intern')}</h3><div class="hint">${t('noCosts')}</div></div>`;
     }
   }
-  $('#sheet').innerHTML = `<div class="shead"><div><h2>${t('offer')}</h2><small>${t('date')} ${esc(fmtD(today()))} · ${t('valid')} ${esc(fmtD(validUntil()))}</small><small>${esc(cfg.company.name)}</small></div>${bagSvg(S.inp.print ? S.inp.colors : 0)}</div>${errs}${warns}${body}`;
+  $('#sheet').innerHTML = `<div class="shead"><div><img src="${LOGO.src}" alt="${esc(cfg.company.name)}"><small>${esc(cfg.company.address)}</small><small>${esc(cfg.company.email)}</small></div><div class="r"><h2>${t('offer')}</h2><small>${t('date')} ${esc(fmtD(today()))}</small><small>${t('valid')} ${esc(fmtD(validUntil()))}</small></div></div>${errs}${warns}${body}`;
   const ok = !r.errors.length;
   $('#actions').innerHTML = `<button class="btn red" id="bPdf" ${ok ? '' : 'disabled'}>${t('pdf')}</button><button class="btn alt" id="bSave" ${ok || r.errors.includes('qtyMax') ? '' : 'disabled'}>${S.role === 'kunde' ? t('request') : t('save')}</button>`;
 }
@@ -271,7 +276,8 @@ function renderAdmin() {
 }
 
 function renderAll() {
-  document.documentElement.lang = S.lang; $('#tTitle').textContent = t('title'); $('#protoNote').textContent = t('proto');
+  document.documentElement.lang = S.lang; $('#tTitle').textContent = t('title'); $('#tBar').textContent = t('bar'); $('#logoTop').src = LOGO.src;
+  { const co = S.cfg.company, f = $('#foot'); f.innerHTML = `<b>${esc(co.name)}®</b><span>${esc(co.address)}</span><span>${esc(co.email)}</span>${co.phone ? `<span>${esc(co.phone)}</span>` : ''}<span class="sp"></span><span>${esc(t('p_cfg', {v: S.cfg.version}))}</span>`; } $('#protoNote').textContent = t('proto');
   $('#roles').innerHTML = ['kunde','vertrieb','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   $('#vCalc').hidden = S.role === 'admin';
@@ -352,7 +358,7 @@ async function makePdf() {
   const { jsPDF } = window.jspdf, d = new jsPDF({unit:'mm', format:'a4'}), cfg = S.cfg, co = cfg.company, c = ctry();
   const no = S.offerNo || newNo(), W = 210, M = 18; let y = 20;
   const txt = (s, x, yy, o = {}) => d.text(String(s ?? ''), x, yy, o);
-  d.setFont('helvetica', 'bold'); d.setFontSize(20); txt(co.name, M, y);
+  try { d.addImage(LOGO.src, 'JPEG', M, y - 10, 46, 46 * LOGO.h / LOGO.w); } catch { d.setFont('helvetica', 'bold'); d.setFontSize(20); txt(co.name, M, y); }
   d.setFont('helvetica', 'normal'); d.setFontSize(9); txt([co.address, co.email, co.phone].filter(Boolean).join('  ·  '), W - M, y, {align:'right'});
   d.setDrawColor(20); d.setLineWidth(0.6); d.line(M, y + 4, W - M, y + 4); y += 16;
   d.setFontSize(9); d.setTextColor(110); txt(t('p_for'), M, y); d.setTextColor(20); d.setFontSize(10.5);
