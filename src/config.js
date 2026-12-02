@@ -1,0 +1,30 @@
+// Öffentliche Standardkonfiguration (ohne Einkaufspreise). Wird im Adminbereich überschrieben.
+const DEFAULT_CFG = {
+  version: 1, savedAt: null,
+  company: { name: 'BIBBAG', address: 'Adresse im Admin pflegen', email: 'vertrieb@bibbag.de', phone: '',
+    validityDays: 30, payDE: '30 Tage netto ab Rechnungsdatum', payEN: '30 days net from invoice date',
+    leadDE: 'ca. 4–6 Wochen nach Druckfreigabe', leadEN: 'approx. 4–6 weeks after artwork approval' },
+  qtyMin: 100, qtyMax: 10000, maxColors: 6, maxPositions: 2, maxExtraDisc: 10, minMarginPct: 40, defaultColor: 'schwarz',
+  products: [
+    { sku: 'BB01',   name: '4ladies',    listNet: 50.38, colors: 'schwarz, grau, blau, pink, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB02M',  name: '4everyone',  listNet: 41.97, colors: 'schwarz, grau, blau, pink, neongelb, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB07',   name: '4everyone TPU', listNet: 41.97, colors: 'schwarz', perCarton: 18, cartonsPerPallet: 12, active: false },
+    { sku: 'BB012M', name: '4back',      listNet: 71.39, colors: 'schwarz, grau, blau', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB05M',  name: '4life S',    listNet: 41.97, colors: 'schwarz, grau, blau, pink', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB04M',  name: '4life M',    listNet: 41.97, colors: 'schwarz, grau, blau, pink', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB08',   name: '4beginners', listNet: 33.57, colors: 'schwarz, grau, blau', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB03',   name: '4shopper',   listNet: 52.90, colors: 'schwarz, grau, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+  ],
+  bagTiers: [ { from: 100, disc: 20 }, { from: 500, disc: 25 }, { from: 1000, disc: 30 }, { from: 2500, disc: 40 }, { from: 5000, disc: 50 } ],
+  printTiers: [ { from: 100, price: 0.25 } ],
+  setupPrice: 50,
+  countries: [
+    { code: 'CH', nameDE: 'Schweiz', nameEN: 'Switzerland', vat: 8.1, currency: 'CHF', rate: 0.94, pallet: 160, rc: false,
+      noteDE: 'Lieferung verzollt (DDP) inkl. Schweizer MWST.', noteEN: 'Delivered duty paid (DDP) incl. Swiss VAT.' },
+    { code: 'DE', nameDE: 'Deutschland', nameEN: 'Germany', vat: 19, currency: 'EUR', rate: 1, pallet: 160, rc: false, noteDE: '', noteEN: '' },
+    { code: 'AT', nameDE: 'Österreich', nameEN: 'Austria', vat: 20, currency: 'EUR', rate: 1, pallet: 160, rc: true,
+      noteDE: 'Mit gültiger UID: Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).', noteEN: 'With valid VAT ID: reverse charge, VAT payable by the recipient.' },
+  ],
+  legalDE: 'Preisänderungen und Irrtümer vorbehalten. Produktion erst nach schriftlicher Druckfreigabe. Mehr- oder Minderlieferung bis 5 % produktionsbedingt möglich. Bedruckte Ware ist von Umtausch und Rücknahme ausgeschlossen.',
+  legalEN: 'Prices subject to change, errors excepted. Production starts after written artwork approval. Over- or under-delivery of up to 5 % may occur. Printed goods cannot be exchanged or returned.',
+};

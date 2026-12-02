@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIBBAG Angebotsrechner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sachlich, klar – ein Werkzeug für Vertrieb und Kunden
+   IDEA: ein Angebotsblatt aus Papier, das sich beim Tippen selbst ausfüllt
+   PICTURE: das Angebotsblatt mit der grossen Summe; kleine schwarze Tasche mit Logofarben-Punkten
+   COLOUR/TYPE: weiss + tiefschwarz (die Taschen sind schwarz), ein Signalrot; Archivo + Inter
+   LAYOUT: Eingaben links in einer Spalte, Blatt rechts; unter 860px gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#121212);--paper:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1efec);--mute:light-dark(#6b6762,#a29d97);--line:light-dark(#e2ded8,#333);--red:#e5322d;--ok:light-dark(#1d7a46,#5cc98a);--warn:light-dark(#a35a00,#f0a542);--field:light-dark(#fff,#242424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px}h3{font-size:17px;margin:22px 0 8px}
+.top{background:#141414;color:#f1efec;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.brand{font:700 20px Archivo,sans-serif;letter-spacing:.02em}.brand b{color:var(--red)}
+.seg{display:inline-flex;border:1px solid #444;border-radius:999px;padding:3px;gap:2px}
+.seg button{background:none;border:0;color:#cfcac4;font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:#f1efec;color:#141414}
+.sp{flex:1}
+.note{font-size:13px;color:var(--mute);padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 5px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:16px;cursor:pointer}.chk input{width:22px;height:22px;min-height:0}
+.hint{font-size:13px;color:var(--mute);margin-top:5px}
+.btn{font:600 15px Inter,sans-serif;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink)}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sheet{background:var(--paper);border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.35);padding:clamp(20px,3vw,36px)}
+.shead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.shead small{display:block;color:var(--mute);font-size:13px}
+.big{font:700 clamp(36px,6vw,56px)/1 Archivo,sans-serif;margin:18px 0 4px;white-space:nowrap}
+.sub{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;border-bottom:1px solid var(--line);padding:6px 6px}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot td{border:0;padding:4px 6px}.tot .g td{font-weight:700;font-size:17px;border-top:2px solid var(--ink);padding-top:10px}
+.msg{border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
+.msg.e{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--ink)}
+.msg.w{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.msg.i{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.int{margin-top:22px;border:2px dashed var(--line);border-radius:8px;padding:16px}
+.int h3{margin-top:0;color:var(--red)}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ok)}
+.meter.low i{background:var(--red)}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tiers span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px}.tiers span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.ed table{font-size:14px;margin-top:6px}.ed td{padding:4px}.ed input{min-height:38px;padding:6px 8px;font-size:15px}.ed input[type=checkbox]{width:20px;height:20px;min-height:0}
+.x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.card{background:var(--paper);border-radius:6px;padding:18px 20px;margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="top">
+  <div class="brand">BIBBAG <b>·</b> <span id="tTitle">Angebotsrechner</span></div>
+  <div class="sp"></div>
+  <div class="seg" id="roles" role="group" aria-label="Rolle"></div>
+  <div class="seg" id="langs" role="group" aria-label="Sprache"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+</header>
+<div class="note" id="protoNote"></div>
+<main>
+  <section id="vCalc">
+    <div class="grid">
+      <form id="form" autocomplete="off" novalidate></form>
+      <div>
+        <article class="sheet" id="sheet" aria-live="polite"></article>
+        <div class="btns" id="actions"></div>
+        <div id="actMsg"></div>
+      </div>
+    </div>
+    <section id="vHist" hidden style="margin-top:40px"></section>
+  </section>
+  <section id="vAdmin" hidden></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+// ===== BIBBAG Rechenkern (deterministisch, ohne KI) =====
+const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+function tierFor(tiers, qty, key) {
+  let hit = null;
+  for (const t of [...tiers].sort((a, b) => a.from - b.from)) if (qty >= t.from) hit = t;
+  return hit ? Number(hit[key]) : (tiers.length ? Number([...tiers].sort((a, b) => a.from - b.from)[0][key]) : 0);
+}
+function calc(cfg, costs, inp) {
+  const res = { errors: [], warnings: [], lines: [] };
+  const p = cfg.products.find(x => x.sku === inp.sku && x.active);
+  const c = cfg.countries.find(x => x.code === inp.country);
+  const qty = Number(inp.qty);
+  if (!p) res.errors.push('product');
+  if (!c) res.errors.push('country');
+  if (!Number.isInteger(qty) || qty <= 0) res.errors.push('qty');
+  else if (qty < cfg.qtyMin) res.errors.push('qtyMin');
+  else if (qty > cfg.qtyMax) res.errors.push('qtyMax');
+  const cols = inp.print ? Number(inp.colors) : 0;
+  const pos = inp.print ? Number(inp.positions) : 0;
+  if (inp.print && (!Number.isInteger(cols) || cols < 1 || cols > cfg.maxColors)) res.errors.push('colors');
+  if (inp.print && (!Number.isInteger(pos) || pos < 1 || pos > cfg.maxPositions)) res.errors.push('positions');
+  const extra = Math.max(0, Math.min(Number(inp.extraDisc) || 0, cfg.maxExtraDisc));
+  if ((Number(inp.extraDisc) || 0) > cfg.maxExtraDisc) res.warnings.push('extraCapped');
+  if (res.errors.length) return res;
+
+  const rate = Number(c.rate) || 1;
+  const tierDisc = tierFor(cfg.bagTiers, qty, 'disc');
+  const disc = tierDisc + extra;
+  const unitEUR = r2(p.listNet * (1 - disc / 100));
+  const printUnitEUR = inp.print ? r2(tierFor(cfg.printTiers, qty, 'price') * cols * pos) : 0;
+  const setups = cols * pos;
+  const cartons = Math.ceil(qty / p.perCarton);
+  const pallets = Math.ceil(cartons / p.cartonsPerPallet);
+  if (qty % p.perCarton) res.warnings.push('cartonRound');
+
+  // Zeilen in Anzeigewährung: Stückpreis erst umrechnen und auf Rappen/Cent runden, dann × Menge
+  const L = (key, q, unitE) => { const unit = r2(unitE * rate); res.lines.push({ key, qty: q, unit, total: r2(unit * q), unitEUR: unitE }); };
+  L('bags', qty, unitEUR);
+  if (inp.print) { L('print', qty, printUnitEUR); L('setup', setups, Number(cfg.setupPrice)); }
+  L('transport', pallets, Number(c.pallet));
+
+  const net = r2(res.lines.reduce((s, l) => s + l.total, 0));
+  const rc = !!(c.rc && inp.vatId && String(inp.vatId).trim());
+  const vatRate = rc ? 0 : Number(c.vat);
+  const vat = r2(net * vatRate / 100);
+  Object.assign(res, { currency: c.currency, rate, listNet: p.listNet, tierDisc, extraDisc: extra, disc, unitEUR,
+    cartons, pallets, suggestedQty: cartons * p.perCarton, net, vatRate, vat, gross: r2(net + vat), reverseCharge: rc });
+
+  // Intern: Marge immer in EUR
+  if (costs && costs.products && costs.products[p.sku] != null) {
+    const revEUR = r2(res.lines.reduce((s, l) => s + r2(l.unitEUR * l.qty), 0));
+    const k = {
+      bags: r2(qty * costs.products[p.sku]),
+      print: inp.print ? r2(qty * cols * pos * costs.printCost) : 0,
+      setup: inp.print ? r2(setups * costs.setupCost) : 0,
+      transport: r2(pallets * ((costs.palletCost || {})[c.code] ?? 0)),
+    };
+    k.total = r2(k.bags + k.print + k.setup + k.transport);
+    res.internal = { revEUR, costs: k, margin: r2(revEUR - k.total), marginPct: revEUR ? r2((revEUR - k.total) / revEUR * 100) : 0 };
+    if (res.internal.marginPct < cfg.minMarginPct) res.warnings.push('lowMargin');
+  }
+  return res;
+}
+
+// Öffentliche Standardkonfiguration (ohne Einkaufspreise). Wird im Adminbereich überschrieben.
+const DEFAULT_CFG = {
+  version: 1, savedAt: null,
+  company: { name: 'BIBBAG', address: 'Adresse im Admin pflegen', email: 'vertrieb@bibbag.de', phone: '',
+    validityDays: 30, payDE: '30 Tage netto ab Rechnungsdatum', payEN: '30 days net from invoice date',
+    leadDE: 'ca. 4–6 Wochen nach Druckfreigabe', leadEN: 'approx. 4–6 weeks after artwork approval' },
+  qtyMin: 100, qtyMax: 10000, maxColors: 6, maxPositions: 2, maxExtraDisc: 10, minMarginPct: 40, defaultColor: 'schwarz',
+  products: [
+    { sku: 'BB01',   name: '4ladies',    listNet: 50.38, colors: 'schwarz, grau, blau, pink, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB02M',  name: '4everyone',  listNet: 41.97, colors: 'schwarz, grau, blau, pink, neongelb, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB07',   name: '4everyone TPU', listNet: 41.97, colors: 'schwarz', perCarton: 18, cartonsPerPallet: 12, active: false },
+    { sku: 'BB012M', name: '4back',      listNet: 71.39, colors: 'schwarz, grau, blau', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB05M',  name: '4life S',    listNet: 41.97, colors: 'schwarz, grau, blau, pink', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB04M',  name: '4life M',    listNet: 41.97, colors: 'schwarz, grau, blau, pink', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB08',   name: '4beginners', listNet: 33.57, colors: 'schwarz, grau, blau', perCarton: 18, cartonsPerPallet: 12, active: true },
+    { sku: 'BB03',   name: '4shopper',   listNet: 52.90, colors: 'schwarz, grau, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
+  ],
+  bagTiers: [ { from: 100, disc: 20 }, { from: 500, disc: 25 }, { from: 1000, disc: 30 }, { from: 2500, disc: 40 }, { from: 5000, disc: 50 } ],
+  printTiers: [ { from: 100, price: 0.25 } ],
+  setupPrice: 50,
+  countries: [
+    { code: 'CH', nameDE: 'Schweiz', nameEN: 'Switzerland', vat: 8.1, currency: 'CHF', rate: 0.94, pallet: 160, rc: false,
+      noteDE: 'Lieferung verzollt (DDP) inkl. Schweizer MWST.', noteEN: 'Delivered duty paid (DDP) incl. Swiss VAT.' },
+    { code: 'DE', nameDE: 'Deutschland', nameEN: 'Germany', vat: 19, currency: 'EUR', rate: 1, pallet: 160, rc: false, noteDE: '', noteEN: '' },
+    { code: 'AT', nameDE: 'Österreich', nameEN: 'Austria', vat: 20, currency: 'EUR', rate: 1, pallet: 160, rc: true,
+      noteDE: 'Mit gültiger UID: Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).', noteEN: 'With valid VAT ID: reverse charge, VAT payable by the recipient.' },
+  ],
+  legalDE: 'Preisänderungen und Irrtümer vorbehalten. Produktion erst nach schriftlicher Druckfreigabe. Mehr- oder Minderlieferung bis 5 % produktionsbedingt möglich. Bedruckte Ware ist von Umtausch und Rücknahme ausgeschlossen.',
+  legalEN: 'Prices subject to change, errors excepted. Production starts after written artwork approval. Over- or under-delivery of up to 5 % may occur. Printed goods cannot be exchanged or returned.',
+};
+
+const T = {
+ de:{title:'Angebotsrechner',kunde:'Kunde',vertrieb:'Vertrieb',admin:'Admin',
+  proto:'Prototyp: Die Rollen werden hier zum Testen umgeschaltet. Einkaufspreise liegen in einem geschützten Datenbereich und sind nur für Editoren lesbar.',
+  model:'Modell',color:'Farbe',qty:'Menge (Stück)',print:'Logo im Siebdruck',colors:'Anzahl Logofarben',positions:'Druckpositionen',posHint:'z. B. Vorder- und Rückseite = 2. Pro Farbe und Position eine Schablone.',
+  country:'Lieferland',extra:'Sonderrabatt (%)',extraHint:'Zusätzlich zur Mengenstaffel, max. {m} %.',cust:'Kundendaten',company:'Firma',contact:'Ansprechpartner',email:'E-Mail',street:'Strasse, Nr.',city:'PLZ, Ort',vatId:'USt-IdNr. / UID',
+  offer:'Angebot',no:'Nr.',date:'Datum',valid:'gültig bis',netTotal:'Angebotssumme netto',pos:'Position',q:'Menge',unit:'Einzelpreis',sum:'Gesamt',
+  l_bags:'{n} ({sku}), {c}, inkl. {d} % Mengenrabatt',l_print:'Siebdruck {k} Farbe(n) × {p} Position(en)',l_setup:'Siebdruckschablonen (je Farbe und Position)',l_transport:'Transport: {pal} Palette(n), {car} Kartons nach {land}',
+  net:'Netto',vat:'MwSt. {r} %',rc:'Reverse Charge, 0 %',gross:'Brutto',tierNext:'Ab {f} Stück: {d} % Rabatt (noch {m} Stück).',tiers:'Mengenstaffel',
+  e_product:'Bitte ein Modell wählen.',e_country:'Bitte ein Lieferland wählen.',e_qty:'Menge muss eine ganze Zahl grösser 0 sein.',e_qtyMin:'Mindestmenge {min} Stück.',e_qtyMax:'Über {max} Stück erstellen wir ein individuelles Angebot. Bitte Anfrage senden.',e_colors:'Logofarben: 1 bis {mc}.',e_positions:'Druckpositionen: 1 bis {mp}.',
+  w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in Kartons zu {pc} Stück. Für volle Kartons: {sq} Stück.',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
+  intern:'Intern – nicht im Kundenangebot',costs:'Herstellkosten gesamt',margin:'Marge',noCosts:'Einkaufspreise nicht verfügbar (fehlende Berechtigung oder keine Kosten für dieses Modell hinterlegt).',
+  pdf:'PDF herunterladen',request:'Angebot anfordern',save:'Angebot speichern',saved:'Gespeichert als {no}.',requested:'Danke! Ihre Anfrage {no} ist eingegangen.',needCust:'Bitte Firma und E-Mail angeben.',noDb:'Speichern ist in dieser Ansicht nicht möglich.',
+  hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',status_req:'angefragt',status_off:'erstellt',
+  a_title:'Adminbereich',a_save:'Konfiguration speichern',a_export:'Als JSON kopieren',a_reset:'Standardwerte laden',a_dirty:'Ungespeicherte Änderungen',a_saved:'Konfiguration v{v} gespeichert.',a_noedit:'Speichern ist nur für Editoren des Artefakts möglich.',
+  a_products:'Warenliste und Preise (netto, EUR)',a_tiers:'Mengenstaffel Taschen',a_ptiers:'Mengenstaffel Druck (EUR pro Farbe, Position und Stück)',a_countries:'Länder, MwSt., Währung, Transport (Verkauf je Palette, EUR)',a_rules:'Regeln',a_company:'Firma und Konditionen',a_costs:'Einkaufspreise (intern, EUR)',a_add:'+ Zeile',
+  c_sku:'Art.-Nr.',c_name:'Name',c_listNet:'Listenpreis netto',c_colors:'Farben (Komma)',c_perCarton:'Stk./Karton',c_cartonsPerPallet:'Kartons/Palette',c_active:'Aktiv',c_from:'ab Stück',c_disc:'Rabatt %',c_price:'Preis',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'MwSt. %',c_currency:'Währung',c_rate:'Kurs je EUR',c_pallet:'Palette',c_rc:'Reverse Charge',c_noteDE:'Hinweis DE',c_noteEN:'Hinweis EN',
+  r_qtyMin:'Mindestmenge',r_qtyMax:'Höchstmenge (darüber Individualanfrage)',r_maxColors:'Max. Logofarben',r_maxPositions:'Max. Druckpositionen',r_maxExtraDisc:'Max. Sonderrabatt %',r_minMarginPct:'Mindestmarge % (Warnung)',r_setupPrice:'Schablone Verkauf je Farbe/Position',r_defaultColor:'Standardfarbe',
+  f_name:'Firmenname',f_address:'Adresse',f_email:'E-Mail',f_phone:'Telefon',f_validityDays:'Gültigkeit (Tage)',f_payDE:'Zahlung DE',f_payEN:'Zahlung EN',f_leadDE:'Lieferzeit DE',f_leadEN:'Lieferzeit EN',f_legalDE:'Rechtliche Hinweise DE',f_legalEN:'Rechtliche Hinweise EN',
+  k_printCost:'Druck Einkauf je Farbe/Position/Stück',k_setupCost:'Schablone Einkauf',k_pallet:'Palette Einkauf {c}',k_prod:'Herstellkosten {n}',
+  p_terms:'Konditionen',p_pay:'Zahlung',p_lead:'Lieferzeit',p_validity:'Dieses Angebot ist gültig bis {d}.',p_cfg:'Kalkulationsbasis v{v}',p_for:'Angebot für'},
+ en:{title:'Quote calculator',kunde:'Customer',vertrieb:'Sales',admin:'Admin',
+  proto:'Prototype: switch roles here for testing. Purchase prices are kept in a protected data area that only editors can read.',
+  model:'Model',color:'Colour',qty:'Quantity (pcs)',print:'Screen-printed logo',colors:'Logo colours',positions:'Print positions',posHint:'e.g. front and back = 2. One screen per colour and position.',
+  country:'Delivery country',extra:'Special discount (%)',extraHint:'On top of volume pricing, max. {m} %.',cust:'Customer details',company:'Company',contact:'Contact person',email:'Email',street:'Street, no.',city:'Postcode, city',vatId:'VAT ID',
+  offer:'Quotation',no:'No.',date:'Date',valid:'valid until',netTotal:'Total net',pos:'Item',q:'Qty',unit:'Unit price',sum:'Total',
+  l_bags:'{n} ({sku}), {c}, incl. {d} % volume discount',l_print:'Screen print {k} colour(s) × {p} position(s)',l_setup:'Printing screens (per colour and position)',l_transport:'Shipping: {pal} pallet(s), {car} cartons to {land}',
+  net:'Net',vat:'VAT {r} %',rc:'Reverse charge, 0 %',gross:'Gross',tierNext:'From {f} pcs: {d} % discount ({m} pcs to go).',tiers:'Volume pricing',
+  e_product:'Please choose a model.',e_country:'Please choose a delivery country.',e_qty:'Quantity must be a whole number above 0.',e_qtyMin:'Minimum order {min} pcs.',e_qtyMax:'Above {max} pcs we prepare an individual quote. Please send a request.',e_colors:'Logo colours: 1 to {mc}.',e_positions:'Print positions: 1 to {mp}.',
+  w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in cartons of {pc}. For full cartons: {sq} pcs.',w_lowMargin:'Margin below {mm} % – please check or get approval.',
+  intern:'Internal – not shown to customers',costs:'Total cost',margin:'Margin',noCosts:'Purchase prices not available (no permission or no cost entered for this model).',
+  pdf:'Download PDF',request:'Request quotation',save:'Save quotation',saved:'Saved as {no}.',requested:'Thank you! Your request {no} has been received.',needCust:'Please enter company and email.',noDb:'Saving is not available in this view.',
+  hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',status_req:'requested',status_off:'created',
+  a_title:'Admin',a_save:'Save configuration',a_export:'Copy as JSON',a_reset:'Load defaults',a_dirty:'Unsaved changes',a_saved:'Configuration v{v} saved.',a_noedit:'Only editors of this artifact can save.',
+  a_products:'Product list and prices (net, EUR)',a_tiers:'Volume tiers, bags',a_ptiers:'Volume tiers, printing (EUR per colour, position and piece)',a_countries:'Countries, VAT, currency, shipping (sale price per pallet, EUR)',a_rules:'Rules',a_company:'Company and terms',a_costs:'Purchase prices (internal, EUR)',a_add:'+ Row',
+  c_sku:'SKU',c_name:'Name',c_listNet:'List price net',c_colors:'Colours (comma)',c_perCarton:'Pcs/carton',c_cartonsPerPallet:'Cartons/pallet',c_active:'Active',c_from:'from pcs',c_disc:'Discount %',c_price:'Price',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'VAT %',c_currency:'Currency',c_rate:'Rate per EUR',c_pallet:'Pallet',c_rc:'Reverse charge',c_noteDE:'Note DE',c_noteEN:'Note EN',
+  r_qtyMin:'Minimum quantity',r_qtyMax:'Maximum quantity (above: individual request)',r_maxColors:'Max. logo colours',r_maxPositions:'Max. print positions',r_maxExtraDisc:'Max. special discount %',r_minMarginPct:'Minimum margin % (warning)',r_setupPrice:'Screen sale price per colour/position',r_defaultColor:'Default colour',
+  f_name:'Company name',f_address:'Address',f_email:'Email',f_phone:'Phone',f_validityDays:'Validity (days)',f_payDE:'Payment DE',f_payEN:'Payment EN',f_leadDE:'Lead time DE',f_leadEN:'Lead time EN',f_legalDE:'Legal notes DE',f_legalEN:'Legal notes EN',
+  k_printCost:'Print cost per colour/position/piece',k_setupCost:'Screen cost',k_pallet:'Pallet cost {c}',k_prod:'Production cost {n}',
+  p_terms:'Terms',p_pay:'Payment',p_lead:'Lead time',p_validity:'This quotation is valid until {d}.',p_cfg:'Pricing basis v{v}',p_for:'Quotation for'}
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const S = { role:'kunde', lang:'de', cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), costs:null, dirty:false, canEdit:null, db:null, dl:null, offers:[], histSub:null,
+  inp:{ sku:'BB02M', color:'schwarz', qty:1000, print:true, colors:2, positions:1, country:'CH', extraDisc:0, vatId:'' },
+  cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null };
+const t = (k, v={}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+const ctry = () => S.cfg.countries.find(c => c.code === S.inp.country);
+const loc = () => S.lang === 'en' ? 'en-GB' : ({CH:'de-CH',AT:'de-AT'}[S.inp.country] || 'de-DE');
+const money = (v, cur) => { try { return new Intl.NumberFormat(loc(), {style:'currency', currency: cur || 'EUR'}).format(v); } catch { return (cur||'') + ' ' + Number(v).toFixed(2); } };
+const num = v => new Intl.NumberFormat(loc()).format(v);
+const today = () => new Date();
+const fmtD = d => d.toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'de-CH', {day:'2-digit', month:'2-digit', year:'numeric'});
+const validUntil = () => { const d = today(); d.setDate(d.getDate() + Number(S.cfg.company.validityDays || 30)); return d; };
+const newNo = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); return `ANG-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); };
+const prod = () => S.cfg.products.find(p => p.sku === S.inp.sku);
+const colorsOf = p => String(p?.colors || '').split(',').map(s => s.trim()).filter(Boolean);
+const lineText = (l, r) => {
+  const p = prod(), c = ctry();
+  if (l.key === 'bags') return t('l_bags', {n:p.name, sku:p.sku, c:S.inp.color, d:r.disc});
+  if (l.key === 'print') return t('l_print', {k:S.inp.colors, p:S.inp.positions});
+  if (l.key === 'setup') return t('l_setup');
+  return t('l_transport', {pal:r.pallets, car:r.cartons, land: S.lang === 'en' ? c.nameEN : c.nameDE});
+};
+const msgText = (k, r) => t(k, {min:num(S.cfg.qtyMin), max:num(S.cfg.qtyMax), mc:S.cfg.maxColors, mp:S.cfg.maxPositions, m:S.cfg.maxExtraDisc, pc:prod()?.perCarton, sq:num(r?.suggestedQty||0), mm:S.cfg.minMarginPct});
+
+function bagSvg(n) {
+  const dots = Array.from({length:Math.min(n,6)}, (_, i) => `<circle cx="${40 + (i - (Math.min(n,6)-1)/2) * 9}" cy="56" r="3.6" fill="${['#e5322d','#f1efec','#4fb3e8','#f5c400','#5cc98a','#c77dff'][i]}"/>`).join('');
+  return `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M28 24c0-9 5-14 12-14s12 5 12 14" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M14 24h52l5 48H9z" fill="#141414"/><path d="M14 24h52l1 6H13z" fill="#2c2c2c"/>${dots}</svg>`;
+}
+
+function renderForm() {
+  const c = S.cfg, i = S.inp, p = prod(), sales = S.role !== 'kunde';
+  const opts = (arr, val) => arr.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  $('#form').innerHTML = `
+   <h2>${esc(t('offer'))}</h2>
+   <label for="f_sku">${t('model')}</label><select id="f_sku" data-k="sku">${opts(c.products.filter(x => x.active).map(x => [x.sku, x.name]), i.sku)}</select>
+   <div class="row2"><div><label for="f_color">${t('color')}</label><select id="f_color" data-k="color">${opts(colorsOf(p).map(x => [x, x]), i.color)}</select></div>
+   <div><label for="f_qty">${t('qty')}</label><input id="f_qty" data-k="qty" type="number" inputmode="numeric" min="1" step="1" value="${esc(i.qty)}"></div></div>
+   <div class="tiers" aria-label="${t('tiers')}">${[...c.bagTiers].sort((a,b)=>a.from-b.from).map((x, k, a) => `<span class="${i.qty >= x.from && (!a[k+1] || i.qty < a[k+1].from) ? 'on' : ''}">${esc(num(x.from))}+ · ${esc(x.disc)} %</span>`).join('')}</div>
+   <label class="chk"><input type="checkbox" data-k="print" ${i.print ? 'checked' : ''}> ${t('print')}</label>
+   <div class="row2" ${i.print ? '' : 'hidden'}><div><label for="f_cols">${t('colors')}</label><input id="f_cols" data-k="colors" type="number" min="1" max="${esc(c.maxColors)}" step="1" value="${esc(i.colors)}"></div>
+   <div><label for="f_pos">${t('positions')}</label><input id="f_pos" data-k="positions" type="number" min="1" max="${esc(c.maxPositions)}" step="1" value="${esc(i.positions)}"></div></div>
+   ${i.print ? `<div class="hint">${t('posHint')}</div>` : ''}
+   <label for="f_ctry">${t('country')}</label><select id="f_ctry" data-k="country">${opts(c.countries.map(x => [x.code, S.lang === 'en' ? x.nameEN : x.nameDE]), i.country)}</select>
+   ${sales ? `<label for="f_extra">${t('extra')}</label><input id="f_extra" data-k="extraDisc" type="number" min="0" max="${esc(c.maxExtraDisc)}" step="0.5" value="${esc(i.extraDisc)}"><div class="hint">${t('extraHint', {m:c.maxExtraDisc})}</div>` : ''}
+   <h3>${t('cust')}</h3>
+   <label for="c_company">${t('company')}</label><input id="c_company" data-c="company" value="${esc(S.cust.company)}">
+   <div class="row2"><div><label for="c_contact">${t('contact')}</label><input id="c_contact" data-c="contact" value="${esc(S.cust.contact)}"></div>
+   <div><label for="c_email">${t('email')}</label><input id="c_email" data-c="email" type="email" value="${esc(S.cust.email)}"></div></div>
+   <label for="c_street">${t('street')}</label><input id="c_street" data-c="street" value="${esc(S.cust.street)}">
+   <div class="row2"><div><label for="c_city">${t('city')}</label><input id="c_city" data-c="city" value="${esc(S.cust.city)}"></div>
+   <div><label for="f_vat">${t('vatId')}</label><input id="f_vat" data-k="vatId" value="${esc(i.vatId)}"></div></div>`;
+}
+
+function result() { return calc(S.cfg, S.role === 'kunde' ? null : S.costs, S.inp); }
+
+function renderSheet() {
+  const r = result(), c = ctry(), cfg = S.cfg;
+  const errs = r.errors.map(e => `<div class="msg e">${esc(msgText('e_' + e, r))}</div>`).join('');
+  const warns = r.warnings.filter(w => w !== 'lowMargin' || S.role !== 'kunde').map(w => `<div class="msg w">${esc(msgText('w_' + w, r))}</div>`).join('');
+  let body = '';
+  if (!r.errors.length) {
+    const tiers = [...cfg.bagTiers].sort((a,b) => a.from - b.from), next = tiers.find(x => x.from > S.inp.qty);
+    body = `<div class="sub">${t('netTotal')}</div><div class="big">${esc(money(r.net, r.currency))}</div>
+     <div class="sub">${esc(money(r.lines[0].unit, r.currency))} / ${S.lang === 'en' ? 'bag' : 'Tasche'} · ${esc(num(S.inp.qty))} ${S.lang === 'en' ? 'pcs' : 'Stk.'}</div>
+     ${next ? `<div class="msg i">${esc(t('tierNext', {f:num(next.from), d:next.disc, m:num(next.from - S.inp.qty)}))}</div>` : ''}
+     <table class="stack"><thead><tr><th>${t('pos')}</th><th class="n">${t('q')}</th><th class="n">${t('unit')}</th><th class="n">${t('sum')}</th></tr></thead><tbody>
+     ${r.lines.map(l => `<tr><td data-l="${t('pos')}">${esc(lineText(l, r))}</td><td class="n" data-l="${t('q')}">${esc(num(l.qty))}</td><td class="n" data-l="${t('unit')}">${esc(money(l.unit, r.currency))}</td><td class="n" data-l="${t('sum')}">${esc(money(l.total, r.currency))}</td></tr>`).join('')}
+     </tbody></table>
+     <table class="tot"><tbody><tr><td>${t('net')}</td><td class="n">${esc(money(r.net, r.currency))}</td></tr>
+     <tr><td>${r.reverseCharge ? t('rc') : esc(t('vat', {r:num(r.vatRate)}))}</td><td class="n">${esc(money(r.vat, r.currency))}</td></tr>
+     <tr class="g"><td>${t('gross')}</td><td class="n">${esc(money(r.gross, r.currency))}</td></tr></tbody></table>
+     ${(S.lang === 'en' ? c.noteEN : c.noteDE) ? `<div class="hint">${esc(S.lang === 'en' ? c.noteEN : c.noteDE)}</div>` : ''}`;
+    if (S.role !== 'kunde') {
+      if (r.internal) { const m = r.internal, low = m.marginPct < cfg.minMarginPct;
+        body += `<div class="int"><h3>${t('intern')}</h3>
+         <table class="tot"><tbody><tr><td>${t('netTotal')} (EUR)</td><td class="n">${esc(money(m.revEUR,'EUR'))}</td></tr><tr><td>${t('costs')}</td><td class="n">${esc(money(m.costs.total,'EUR'))}</td></tr>
+         <tr class="g"><td>${t('margin')}</td><td class="n">${esc(money(m.margin,'EUR'))} · ${esc(num(m.marginPct))} %</td></tr></tbody></table>
+         <div class="meter${low ? ' low' : ''}"><i style="width:${Math.max(0, Math.min(100, m.marginPct))}%"></i></div>
+         <div class="hint">${t('r_minMarginPct')}: ${esc(cfg.minMarginPct)} %</div></div>`;
+      } else body += `<div class="int"><h3>${t('intern')}</h3><div class="hint">${t('noCosts')}</div></div>`;
+    }
+  }
+  $('#sheet').innerHTML = `<div class="shead"><div><h2>${t('offer')}</h2><small>${t('date')} ${esc(fmtD(today()))} · ${t('valid')} ${esc(fmtD(validUntil()))}</small><small>${esc(cfg.company.name)}</small></div>${bagSvg(S.inp.print ? S.inp.colors : 0)}</div>${errs}${warns}${body}`;
+  const ok = !r.errors.length;
+  $('#actions').innerHTML = `<button class="btn red" id="bPdf" ${ok && S.dl ? '' : 'disabled'}>${t('pdf')}</button><button class="btn alt" id="bSave" ${ok || r.errors.includes('qtyMax') ? '' : 'disabled'}>${S.role === 'kunde' ? t('request') : t('save')}</button>`;
+}
+
+function renderHist() {
+  const h = $('#vHist'); h.hidden = S.role === 'kunde'; if (h.hidden) return;
+  h.innerHTML = `<h2>${t('hist')}</h2>${S.offers.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${t('no')}</th><th>${t('date')}</th><th>${t('company')}</th><th>${t('model')}</th><th class="n">${t('q')}</th><th class="n">${t('net')}</th><th>Status</th><th></th></tr></thead><tbody>
+   ${S.offers.map((o, k) => `<tr><td>${esc(o.no)}</td><td>${esc(fmtD(new Date(o.createdAt)))}</td><td>${esc(o.cust?.company)}</td><td>${esc(o.model)}</td><td class="n">${esc(num(o.inp?.qty))}</td><td class="n">${o.net != null ? esc(money(o.net, o.currency)) : '–'}</td><td>${esc(o.status === 'angefragt' ? t('status_req') : t('status_off'))}</td><td><button class="btn alt" data-dup="${k}" style="min-height:36px;padding:6px 12px">${t('dup')}</button></td></tr>`).join('')}
+   </tbody></table></div>` : `<p class="hint">${t('histEmpty')}</p>`}`;
+}
+
+// ---------- Admin ----------
+const getP = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); const tgt = ks.reduce((a, k) => a[k] ??= {}, o); tgt[last] = v; };
+function edTable(root, key, cols) {
+  const rows = getP(root === 'cfg' ? S.cfg : S.costs, key) || [];
+  return `<div class="scroll ed"><table><thead><tr>${cols.map(([c]) => `<th>${t('c_' + c)}</th>`).join('')}<th></th></tr></thead><tbody>
+   ${rows.map((r, i) => `<tr>${cols.map(([c, ty]) => `<td>${ty === 'b' ? `<input type="checkbox" data-r="${root}" data-a="${key}.${i}.${c}" data-t="b" ${r[c] ? 'checked' : ''}>` : `<input data-r="${root}" data-a="${key}.${i}.${c}" data-t="${ty}" ${ty === 'n' ? 'type="number" step="any"' : ''} value="${esc(r[c])}" style="min-width:${ty === 'n' ? 80 : c.startsWith('note') ? 220 : 110}px">`}</td>`).join('')}<td><button class="x" data-del="${key}.${i}" aria-label="Löschen">×</button></td></tr>`).join('')}
+   </tbody></table></div><button class="btn alt" data-add="${key}" style="margin-top:8px">${t('a_add')}</button>`;
+}
+const fld = (root, path, label, ty = 's', area = false) => { const v = getP(root === 'cfg' ? S.cfg : S.costs, path); const id = 'a_' + path.replace(/\./g, '_');
+  return `<div><label for="${id}">${esc(label)}</label>${area ? `<textarea id="${id}" data-r="${root}" data-a="${path}" data-t="${ty}">${esc(v)}</textarea>` : `<input id="${id}" data-r="${root}" data-a="${path}" data-t="${ty}" ${ty === 'n' ? 'type="number" step="any"' : ''} value="${esc(v ?? '')}">`}</div>`; };
+function renderAdmin() {
+  const a = $('#vAdmin'); a.hidden = S.role !== 'admin'; if (a.hidden) return;
+  const cfg = S.cfg;
+  const costs = S.costs ? `<div class="card"><h2>${t('a_costs')}</h2><div class="row2">${cfg.products.map(p => fld('costs', 'products.' + p.sku, t('k_prod', {n: p.name + ' (' + p.sku + ')'}), 'n')).join('')}
+     ${fld('costs', 'printCost', t('k_printCost'), 'n')}${fld('costs', 'setupCost', t('k_setupCost'), 'n')}${cfg.countries.map(c => fld('costs', 'palletCost.' + c.code, t('k_pallet', {c: c.code}), 'n')).join('')}</div></div>`
+    : `<div class="card"><h2>${t('a_costs')}</h2><p class="hint">${t('noCosts')}</p></div>`;
+  a.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px"><h2 style="font-size:32px">${t('a_title')}</h2><div class="sp"></div>
+    ${S.dirty ? `<span class="hint" style="color:var(--red)">${t('a_dirty')}</span>` : `<span class="hint">v${esc(cfg.version)}</span>`}
+    <button class="btn red" id="aSave" ${S.db && S.canEdit !== false ? '' : 'disabled'}>${t('a_save')}</button><button class="btn alt" id="aExport">${t('a_export')}</button><button class="btn alt" id="aReset">${t('a_reset')}</button></div>
+   ${S.canEdit === false || !S.db ? `<div class="msg w" style="margin-bottom:18px">${t('a_noedit')}</div>` : ''}
+   <div class="card"><h2>${t('a_products')}</h2>${edTable('cfg', 'products', [['sku','s'],['name','s'],['listNet','n'],['colors','s'],['perCarton','n'],['cartonsPerPallet','n'],['active','b']])}</div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px">
+    <div class="card"><h2>${t('a_tiers')}</h2>${edTable('cfg', 'bagTiers', [['from','n'],['disc','n']])}</div>
+    <div class="card"><h2>${t('a_ptiers')}</h2>${edTable('cfg', 'printTiers', [['from','n'],['price','n']])}</div></div>
+   <div class="card"><h2>${t('a_countries')}</h2>${edTable('cfg', 'countries', [['code','s'],['nameDE','s'],['nameEN','s'],['vat','n'],['currency','s'],['rate','n'],['pallet','n'],['rc','b'],['noteDE','s'],['noteEN','s']])}</div>
+   <div class="card"><h2>${t('a_rules')}</h2><div class="row2">${['qtyMin','qtyMax','maxColors','maxPositions','maxExtraDisc','minMarginPct','setupPrice'].map(k => fld('cfg', k, t('r_' + k), 'n')).join('')}${fld('cfg', 'defaultColor', t('r_defaultColor'))}</div></div>
+   <div class="card"><h2>${t('a_company')}</h2><div class="row2">${['name','address','email','phone'].map(k => fld('cfg', 'company.' + k, t('f_' + k))).join('')}${fld('cfg', 'company.validityDays', t('f_validityDays'), 'n')}<div></div>
+    ${['payDE','payEN','leadDE','leadEN'].map(k => fld('cfg', 'company.' + k, t('f_' + k))).join('')}</div>${fld('cfg', 'legalDE', t('f_legalDE'), 's', true)}${fld('cfg', 'legalEN', t('f_legalEN'), 's', true)}</div>
+   ${costs}
+   <div class="card" id="exportBox" hidden><textarea id="exportTxt" style="min-height:220px;font:13px ui-monospace,monospace" readonly></textarea></div>`;
+}
+
+function renderAll() {
+  document.documentElement.lang = S.lang; $('#tTitle').textContent = t('title'); $('#protoNote').textContent = t('proto');
+  $('#roles').innerHTML = ['kunde','vertrieb','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
+  document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
+  $('#vCalc').hidden = S.role === 'admin';
+  if (S.role !== 'admin') { renderForm(); renderSheet(); renderHist(); }
+  renderAdmin();
+}
+const fixInputs = () => { const p = prod(); if (!p || !p.active) S.inp.sku = (S.cfg.products.find(x => x.active) || {}).sku;
+  const cols = colorsOf(prod()); if (!cols.includes(S.inp.color)) S.inp.color = cols.includes(S.cfg.defaultColor) ? S.cfg.defaultColor : cols[0] || '';
+  if (!ctry()) S.inp.country = S.cfg.countries[0]?.code; };
+
+// ---------- Events ----------
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.role) { S.role = b.dataset.role; if (S.role !== 'kunde') subHist(); renderAll(); return; }
+  if (b.dataset.lang) { S.lang = b.dataset.lang; renderAll(); return; }
+  if (b.id === 'bPdf') return makePdf();
+  if (b.id === 'bSave') return saveOffer();
+  if (b.dataset.dup != null) { const o = S.offers[+b.dataset.dup]; Object.assign(S.inp, o.inp || {}); Object.assign(S.cust, o.cust || {}); fixInputs(); renderAll(); scrollTo({top:0}); return; }
+  if (b.dataset.add) { const arr = getP(S.cfg, b.dataset.add); const tpl = arr.length ? JSON.parse(JSON.stringify(arr[arr.length - 1])) : {}; if ('from' in tpl) tpl.from = (tpl.from || 0) + 1; if ('sku' in tpl) { tpl.sku = 'NEU'; tpl.name = 'Neues Modell'; } if ('code' in tpl) tpl.code = 'XX'; arr.push(tpl); S.dirty = true; renderAdmin(); return; }
+  if (b.dataset.del) { const ks = b.dataset.del.split('.'), i = +ks.pop(); getP(S.cfg, ks.join('.')).splice(i, 1); S.dirty = true; renderAdmin(); return; }
+  if (b.id === 'aReset') { S.cfg = JSON.parse(JSON.stringify(DEFAULT_CFG)); S.dirty = true; fixInputs(); renderAdmin(); return; }
+  if (b.id === 'aExport') { const box = $('#exportBox'); box.hidden = false; const txt = JSON.stringify({config:S.cfg, costs:S.costs}, null, 2); $('#exportTxt').value = txt; try { await navigator.clipboard.writeText(txt); toast('JSON ✓'); } catch { $('#exportTxt').select(); } return; }
+  if (b.id === 'aSave') return saveCfg();
+});
+const onField = e => {
+  const el = e.target;
+  if (el.dataset.k) { const k = el.dataset.k; let v = el.type === 'checkbox' ? el.checked : el.value;
+    if (['qty','colors','positions','extraDisc'].includes(k)) v = el.value === '' ? '' : Number(el.value);
+    S.inp[k] = v; if (k === 'sku') fixInputs();
+    if (e.type === 'change' && ['sku','print','country'].includes(k)) renderForm(); else if (k === 'qty') document.querySelectorAll('.tiers span').forEach((s, i, a) => { const tr = [...S.cfg.bagTiers].sort((x,y)=>x.from-y.from); s.className = S.inp.qty >= tr[i].from && (!tr[i+1] || S.inp.qty < tr[i+1].from) ? 'on' : ''; });
+    renderSheet(); return; }
+  if (el.dataset.c) { S.cust[el.dataset.c] = el.value; return; }
+  if (el.dataset.a) { const ty = el.dataset.t; const v = ty === 'b' ? el.checked : ty === 'n' ? (el.value === '' ? null : Number(el.value)) : el.value;
+    setP(el.dataset.r === 'cfg' ? S.cfg : S.costs, el.dataset.a, v); fixInputs();
+    if (!S.dirty) { S.dirty = true; const h = document.querySelector('#vAdmin .hint'); if (h) { h.textContent = t('a_dirty'); h.style.color = 'var(--red)'; } } }
+};
+document.addEventListener('input', onField); document.addEventListener('change', onField);
+
+// ---------- Persistenz ----------
+async function saveCfg() {
+  if (!S.db) return toast(t('noDb'));
+  const next = JSON.parse(JSON.stringify(S.cfg)); next.version = (Number(next.version) || 0) + 1; next.savedAt = new Date().toISOString();
+  try { await S.db.doc('config/public').set(next); if (S.costs) await S.db.doc('internal/costs').set(JSON.parse(JSON.stringify(S.costs)));
+    S.cfg = next; S.dirty = false; toast(t('a_saved', {v: next.version})); renderAdmin();
+  } catch (err) { if (err?.code === 'invalid_argument') S.canEdit = false; toast((err?.code || 'Fehler') + ': ' + (err?.message || '')); renderAdmin(); }
+}
+async function saveOffer() {
+  const r = result(); const msg = $('#actMsg');
+  if (!S.cust.company.trim() || !/.+@.+\..+/.test(S.cust.email)) { msg.innerHTML = `<div class="msg e">${t('needCust')}</div>`; return; }
+  if (!S.db) { msg.innerHTML = `<div class="msg w">${t('noDb')}</div>`; return; }
+  const no = newNo(); S.offerNo = no;
+  const doc = { no, createdAt: new Date().toISOString(), status: S.role === 'kunde' ? 'angefragt' : 'erstellt', lang: S.lang, cfgVersion: S.cfg.version,
+    inp: {...S.inp}, cust: {...S.cust}, model: prod()?.name || '', currency: r.currency || null, net: r.errors.length ? null : r.net, gross: r.errors.length ? null : r.gross,
+    lines: r.errors.length ? [] : r.lines.map(l => ({key:l.key, qty:l.qty, unit:l.unit, total:l.total})) };
+  try { await S.db.doc('offers/' + no).set(doc); msg.innerHTML = `<div class="msg i">${esc(t(S.role === 'kunde' ? 'requested' : 'saved', {no}))}</div>`; }
+  catch (err) { msg.innerHTML = `<div class="msg e">${esc(err?.code || 'Fehler')}</div>`; }
+}
+function subHist() {
+  if (S.histSub || !S.db) return;
+  S.histSub = S.db.collection('offers').orderBy('createdAt', 'desc').limit(100).onSnapshot(s => { S.offers = s.docs.map(d => d.data()); renderHist(); }, () => {});
+}
+
+// ---------- PDF ----------
+async function makePdf() {
+  const r = result(); if (r.errors.length) return;
+  if (!window.jspdf) return toast('PDF-Bibliothek lädt noch …');
+  const { jsPDF } = window.jspdf, d = new jsPDF({unit:'mm', format:'a4'}), cfg = S.cfg, co = cfg.company, c = ctry();
+  const no = S.offerNo || newNo(), W = 210, M = 18; let y = 20;
+  const txt = (s, x, yy, o = {}) => d.text(String(s ?? ''), x, yy, o);
+  d.setFont('helvetica', 'bold'); d.setFontSize(20); txt(co.name, M, y);
+  d.setFont('helvetica', 'normal'); d.setFontSize(9); txt([co.address, co.email, co.phone].filter(Boolean).join('  ·  '), W - M, y, {align:'right'});
+  d.setDrawColor(20); d.setLineWidth(0.6); d.line(M, y + 4, W - M, y + 4); y += 16;
+  d.setFontSize(9); d.setTextColor(110); txt(t('p_for'), M, y); d.setTextColor(20); d.setFontSize(10.5);
+  const addr = [S.cust.company, S.cust.contact, S.cust.street, S.cust.city, S.lang === 'en' ? c.nameEN : c.nameDE, S.cust.vatId ? t('vatId') + ': ' + S.inp.vatId : (S.inp.vatId ? t('vatId') + ': ' + S.inp.vatId : '')].filter(Boolean);
+  addr.forEach((l, i) => txt(l, M, y + 5 + i * 5));
+  d.setFont('helvetica', 'bold'); d.setFontSize(16); txt(t('offer'), W - M, y + 4, {align:'right'}); d.setFont('helvetica', 'normal'); d.setFontSize(10);
+  [[t('no'), no], [t('date'), fmtD(today())], [t('valid'), fmtD(validUntil())]].forEach(([k, v], i) => txt(k + '  ' + v, W - M, y + 11 + i * 5, {align:'right'}));
+  y += Math.max(addr.length * 5 + 10, 30);
+  const cx = [M, 118, 148, W - M];
+  d.setFontSize(9); d.setTextColor(110); txt(t('pos'), cx[0], y); txt(t('q'), cx[1] + 10, y, {align:'right'}); txt(t('unit'), cx[2] + 18, y, {align:'right'}); txt(t('sum'), cx[3], y, {align:'right'});
+  d.setTextColor(20); d.setLineWidth(0.2); d.setDrawColor(200); d.line(M, y + 2, W - M, y + 2); y += 8; d.setFontSize(10);
+  r.lines.forEach(l => { const parts = d.splitTextToSize(lineText(l, r), 92); parts.forEach((p, i) => txt(p, cx[0], y + i * 4.6));
+    txt(num(l.qty), cx[1] + 10, y, {align:'right'}); txt(money(l.unit, r.currency), cx[2] + 18, y, {align:'right'}); txt(money(l.total, r.currency), cx[3], y, {align:'right'});
+    y += parts.length * 4.6 + 3; d.line(M, y - 1.5, W - M, y - 1.5); y += 3; });
+  y += 2; const tot = [[t('net'), r.net], [r.reverseCharge ? t('rc') : t('vat', {r: num(r.vatRate)}), r.vat]];
+  tot.forEach(([k, v]) => { txt(k, 130, y); txt(money(v, r.currency), W - M, y, {align:'right'}); y += 5.5; });
+  d.setDrawColor(20); d.setLineWidth(0.6); d.line(130, y - 2, W - M, y - 2); d.setFont('helvetica', 'bold'); d.setFontSize(12);
+  txt(t('gross'), 130, y + 4); txt(money(r.gross, r.currency), W - M, y + 4, {align:'right'}); d.setFont('helvetica', 'normal'); d.setFontSize(9.5); y += 16;
+  const note = S.lang === 'en' ? c.noteEN : c.noteDE;
+  const blocks = [note, `${t('p_pay')}: ${S.lang === 'en' ? co.payEN : co.payDE}`, `${t('p_lead')}: ${S.lang === 'en' ? co.leadEN : co.leadDE}`, t('p_validity', {d: fmtD(validUntil())}), S.lang === 'en' ? cfg.legalEN : cfg.legalDE].filter(Boolean);
+  d.setFont('helvetica', 'bold'); txt(t('p_terms'), M, y); d.setFont('helvetica', 'normal'); y += 5;
+  blocks.forEach(b => { const ls = d.splitTextToSize(b, W - 2 * M); if (y + ls.length * 4.4 > 280) { d.addPage(); y = 20; } ls.forEach(l => { txt(l, M, y); y += 4.4; }); y += 1.5; });
+  d.setFontSize(8); d.setTextColor(140); txt(t('p_cfg', {v: cfg.version}) + '  ·  ' + no, M, 290);
+  try { await S.dl.save({filename: `${no}_${(S.cust.company || 'Angebot').replace(/[^\w\-]+/g, '_')}.pdf`, data: d.output('blob')}); }
+  catch (err) { if (err?.code !== 'declined') toast(err?.code || 'PDF-Fehler'); }
+}
+
+// ---------- Start ----------
+fixInputs(); renderAll();
+(async () => {
+  if (!window.claude?.use) return;
+  claude.use('downloads').then(dl => { S.dl = dl; if (S.role !== 'admin') renderSheet(); });
+  claude.use('user').then(async u => { if (!u) return; try { S.canEdit = await u.canEdit(); } catch {} if (S.role === 'admin') renderAdmin(); });
+  const db = await claude.use('db'); if (!db) return; S.db = db;
+  const timer = setTimeout(() => toast(S.lang === 'en' ? 'Configuration not reachable yet – showing defaults.' : 'Konfiguration noch nicht erreichbar – Standardwerte aktiv.'), 10000);
+  db.doc('config/public').onSnapshot(s => { clearTimeout(timer); if (s.exists && !S.dirty) { S.cfg = JSON.parse(JSON.stringify(s.data())); fixInputs(); renderAll(); } }, () => clearTimeout(timer));
+  db.doc('internal/costs').onSnapshot(s => { if (s.exists && !S.dirty) { S.costs = JSON.parse(JSON.stringify(s.data())); renderAll(); } }, () => {});
+  if (S.role !== 'kunde') subHist();
+})();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</body></html>
