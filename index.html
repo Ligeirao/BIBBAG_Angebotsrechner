@@ -61,6 +61,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .ed table{font-size:14px;margin-top:6px}.ed td{padding:4px}.ed input{min-height:38px;padding:6px 8px;font-size:15px}.ed input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#000}
 .x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
 .item{border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-bottom:12px;background:#fff}.ihead{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.ki{border:1px dashed #999;border-radius:16px;padding:10px 14px;margin:8px 0 4px;background:#fff}.ki summary{font-weight:600;cursor:pointer;min-height:32px}.ki textarea{font:13px ui-monospace,monospace;margin-top:8px}.ki ul{margin:4px 0 6px;padding-left:18px}
 .card{background:#fff;border-radius:16px;box-shadow:0 2px 24px rgba(0,0,0,.06);padding:18px 20px;margin-bottom:18px}
 foot,footer{display:block;background:#000;color:#fff;padding:28px max(4vw,16px);font-size:14px}
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer b{font-size:16px}footer span{color:#ccc}
@@ -218,7 +219,7 @@ const T = {
   l_bags:'{n} ({sku}), {c}, inkl. {d} % Mengenrabatt',l_print:'Siebdruck {k} Farbe(n) × {p} Position(en)',l_setup:'Siebdruckschablonen (je Farbe und Position)',l_transport:'Transport: {pal} Palette(n), {car} Kartons nach {land}',
   net:'Netto',vat:'MwSt. {r} %',rc:'Reverse Charge, 0 %',gross:'Brutto',tierNext:'Ab {f} Stück: {d} % Rabatt (noch {m} Stück).',tiers:'Mengenstaffel',
   e_product:'Bitte ein Modell wählen.',e_country:'Bitte ein Lieferland wählen.',e_qty:'Menge muss eine ganze Zahl grösser 0 sein.',e_qtyMin:'Mindestmenge {min} Stück.',e_qtyMax:'Über {max} Stück erstellen wir ein individuelles Angebot. Bitte Anfrage senden.',e_colors:'Logofarben: 1 bis {mc}.',e_positions:'Druckpositionen: 1 bis {mp}.',
-  w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Der PDF-Download braucht in claude.ai eine Freigabe; auf einer eigenen Website (z. B. GitHub Pages) funktioniert er direkt.',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
+  w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',choose:'– bitte wählen –',e_color:'Bitte für jede Position eine Farbe wählen.',kiTitle:'KI-Ergebnis übernehmen',kiHint:'JSON aus dem KI-Assistenten (Prompt v2) einfügen. Die Angaben werden ins Formular übernommen – bitte danach prüfen.',kiApply:'Übernehmen',kiErr:'Kein gültiges JSON.',kiCheck:'Menschliche Prüfung nötig',kiStatus:'Status',kiAnn:'Annahmen',kiMiss:'Fehlt',kiAsk:'Rückfragen an den Kunden',kiNote:'Hinweise',kiNoSku:'Position ohne Modell nicht übernommen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Der PDF-Download braucht in claude.ai eine Freigabe; auf einer eigenen Website (z. B. GitHub Pages) funktioniert er direkt.',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
   intern:'Intern – nicht im Kundenangebot',costs:'Herstellkosten gesamt',margin:'Marge',noCosts:'Einkaufspreise nicht verfügbar (fehlende Berechtigung oder keine Kosten für dieses Modell hinterlegt).',
   pdf:'PDF herunterladen',request:'Angebot anfordern',save:'Angebot speichern',saved:'Gespeichert als {no}.',requested:'Danke! Ihre Anfrage {no} ist eingegangen.',needCust:'Bitte Firma und E-Mail angeben.',noDb:'Speichern ist in dieser Ansicht nicht möglich.',
   hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',status_req:'angefragt',status_off:'erstellt',
@@ -237,7 +238,7 @@ const T = {
   l_bags:'{n} ({sku}), {c}, incl. {d} % volume discount',l_print:'Screen print {k} colour(s) × {p} position(s)',l_setup:'Printing screens (per colour and position)',l_transport:'Shipping: {pal} pallet(s), {car} cartons to {land}',
   net:'Net',vat:'VAT {r} %',rc:'Reverse charge, 0 %',gross:'Gross',tierNext:'From {f} pcs: {d} % discount ({m} pcs to go).',tiers:'Volume pricing',
   e_product:'Please choose a model.',e_country:'Please choose a delivery country.',e_qty:'Quantity must be a whole number above 0.',e_qtyMin:'Minimum order {min} pcs.',e_qtyMax:'Above {max} pcs we prepare an individual quote. Please send a request.',e_colors:'Logo colours: 1 to {mc}.',e_positions:'Print positions: 1 to {mp}.',
-  w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'In claude.ai the PDF download needs a permission; on a website of your own (e.g. GitHub Pages) it works directly.',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
+  w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',choose:'– please choose –',e_color:'Please choose a colour for every item.',kiTitle:'Import AI result',kiHint:'Paste the JSON from the AI assistant (prompt v2). Values are copied into the form – please review them afterwards.',kiApply:'Apply',kiErr:'Not valid JSON.',kiCheck:'Human review required',kiStatus:'Status',kiAnn:'Assumptions',kiMiss:'Missing',kiAsk:'Questions for the customer',kiNote:'Notes',kiNoSku:'Item without model not imported',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'In claude.ai the PDF download needs a permission; on a website of your own (e.g. GitHub Pages) it works directly.',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
   intern:'Internal – not shown to customers',costs:'Total cost',margin:'Margin',noCosts:'Purchase prices not available (no permission or no cost entered for this model).',
   pdf:'Download PDF',request:'Request quotation',save:'Save quotation',saved:'Saved as {no}.',requested:'Thank you! Your request {no} has been received.',needCust:'Please enter company and email.',noDb:'Saving is not available in this view.',
   hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',status_req:'requested',status_off:'created',
@@ -253,7 +254,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const $ = s => document.querySelector(s);
 const S = { role:'kunde', lang:'de', cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), costs:null, dirty:false, canEdit:null, db:null, dl:null, offers:[], histSub:null,
   inp:{ items:[{ sku:'BB02M', color:'schwarz', qty:1000 }], print:true, colors:2, positions:1, country:'CH', extraDisc:0, vatId:'' },
-  cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null };
+  cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null, ki:null };
 const t = (k, v={}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 const ctry = () => S.cfg.countries.find(c => c.code === S.inp.country);
 const loc = () => S.lang === 'en' ? 'en-GB' : ({CH:'de-CH',AT:'de-AT'}[S.inp.country] || 'de-DE');
@@ -284,11 +285,12 @@ function renderForm() {
   const models = c.products.filter(x => x.active).map(x => [x.sku, x.name]);
   $('#form').innerHTML = `
    <h2>${esc(t('offer'))}</h2>
+   ${sales ? `<details class="ki"${S.ki ? ' open' : ''}><summary>${t('kiTitle')}</summary><div class="hint">${t('kiHint')}</div><textarea id="kiIn" rows="5" placeholder='{ "status": "vollständig", ... }'></textarea><button type="button" class="btn alt" id="kiGo" style="margin-top:8px">${t('kiApply')}</button><div id="kiOut">${kiReview()}</div></details>` : ''}
    <h3>${t('items')}</h3>
    ${i.items.map((it, k) => `<div class="item">
      <div class="ihead"><b>${k + 1}.</b>${i.items.length > 1 ? `<button type="button" class="x" data-rm="${k}" aria-label="${t('rmItem')}">×</button>` : ''}</div>
-     <label for="i${k}_sku">${t('model')}</label><select id="i${k}_sku" data-i="${k}" data-f="sku">${opts(models, it.sku)}</select>
-     <div class="row2"><div><label for="i${k}_color">${t('color')}</label><select id="i${k}_color" data-i="${k}" data-f="color">${opts(colorsOf(prodOf(it.sku)).map(x => [x, x]), it.color)}</select></div>
+     <label for="i${k}_sku">${t('model')}</label><select id="i${k}_sku" data-i="${k}" data-f="sku">${it.sku ? '' : `<option value="" selected>${t('choose')}</option>`}${opts(models, it.sku)}</select>
+     <div class="row2"><div><label for="i${k}_color">${t('color')}</label><select id="i${k}_color" data-i="${k}" data-f="color">${it.color ? '' : `<option value="" selected>${t('choose')}</option>`}${opts(colorsOf(prodOf(it.sku)).map(x => [x, x]), it.color)}</select></div>
      <div><label for="i${k}_qty">${t('qty')}</label><input id="i${k}_qty" data-i="${k}" data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="${esc(it.qty)}"></div></div></div>`).join('')}
    <button type="button" class="btn alt" id="addItem" style="width:100%">${t('addItem')}</button>
    <div class="hint" id="totLine">${t('totalQty')}: ${esc(num(totalQty()))}</div>
@@ -307,6 +309,27 @@ function renderForm() {
    <div class="row2"><div><label for="c_city">${t('city')}</label><input id="c_city" data-c="city" value="${esc(S.cust.city)}"></div>
    <div><label for="f_vat">${t('vatId')}</label><input id="f_vat" data-k="vatId" value="${esc(i.vatId)}"></div></div>`;
 }
+function kiReview() {
+  const k = S.ki; if (!k) return '';
+  const list = (lbl, arr) => arr && arr.length ? `<div><b>${lbl}</b><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  return `<div class="msg ${k.status === 'vollständig' ? 'i' : 'w'}"><b>${t('kiCheck')}</b> · ${t('kiStatus')}: ${esc(k.status || '–')}
+    ${list(t('kiMiss'), k.fehlend)}${list(t('kiAnn'), k.annahmen)}${list(t('kiAsk'), k.rueckfragen)}${list(t('kiNote'), [...(k.hinweise || [])])}</div>`;
+}
+function applyKi(txt) {
+  let k; try { k = JSON.parse(String(txt).replace(/^```(json)?|```$/gm, '').trim()); } catch { $('#kiOut').innerHTML = `<div class="msg e">${t('kiErr')}</div>`; return; }
+  const pos = Array.isArray(k.positionen) ? k.positionen : [];
+  const items = pos.map(p => { const pr = p && p.sku ? prodOf(p.sku) : null;
+    return { sku: pr && pr.active ? pr.sku : '', color: pr && colorsOf(pr).includes(p.farbe) ? p.farbe : '', qty: p && p.menge != null && Number.isFinite(Number(p.menge)) ? Number(p.menge) : '' }; });
+  S.inp.items = items.length ? items : [{ sku: '', color: '', qty: '' }];
+  const l = k.logo || {};
+  if (l.druck != null) S.inp.print = !!l.druck;
+  if (l.farben != null) S.inp.colors = Number(l.farben);
+  if (l.positionen != null) S.inp.positions = Number(l.positionen);
+  if (k.land) S.inp.country = k.land;
+  S.inp.vatId = k.uid || '';
+  S.cust.company = k.firma || ''; S.cust.contact = k.kontakt || ''; S.cust.email = k.email || '';
+  S.ki = k; fixInputs(); renderForm(); renderSheet();
+}
 const tierChips = tq => { const tr = [...S.cfg.bagTiers].sort((a,b)=>a.from-b.from);
   return tr.map((x, k) => `<span class="${tq != null && tq >= x.from && (!tr[k+1] || tq < tr[k+1].from) ? 'on' : ''}">${esc(num(x.from))}+ · ${esc(x.disc)} %</span>`).join(''); };
 
@@ -314,6 +337,7 @@ function result() { return calc(S.cfg, S.role === 'kunde' ? null : S.costs, S.in
 
 function renderSheet() {
   const r = result(), c = ctry(), cfg = S.cfg;
+  if (S.inp.items.some(it => it.sku && !it.color) && !r.errors.includes('color')) r.errors.push('color');
   const errs = r.errors.map(e => `<div class="msg e">${esc(msgText('e_' + e, r))}</div>`).join('');
   const warns = r.warnings.filter(w => w !== 'lowMargin' || S.role !== 'kunde').map(w => `<div class="msg w">${esc(msgText('w_' + w, r))}</div>`).join('');
   let body = '';
@@ -397,8 +421,8 @@ const fixInputs = () => {
   if (!Array.isArray(S.inp.items)) { S.inp.items = [{ sku: S.inp.sku, color: S.inp.color, qty: S.inp.qty }]; delete S.inp.sku; delete S.inp.color; delete S.inp.qty; }
   const first = (S.cfg.products.find(x => x.active) || {}).sku;
   if (!S.inp.items.length) S.inp.items.push({ sku: first, color: '', qty: S.cfg.qtyMin });
-  S.inp.items.forEach(it => { const p = prodOf(it.sku); if (!p || !p.active) it.sku = first;
-    const cols = colorsOf(prodOf(it.sku)); if (!cols.includes(it.color)) it.color = cols.includes(S.cfg.defaultColor) ? S.cfg.defaultColor : cols[0] || ''; });
+  S.inp.items.forEach(it => { if (it.sku !== '') { const p = prodOf(it.sku); if (!p || !p.active) it.sku = first; }
+    const cols = colorsOf(prodOf(it.sku)); if (it.color && !cols.includes(it.color)) it.color = cols.includes(S.cfg.defaultColor) ? S.cfg.defaultColor : cols[0] || ''; });
   if (!ctry()) S.inp.country = S.cfg.countries[0]?.code; };
 
 // ---------- Events ----------
@@ -408,6 +432,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.lang) { S.lang = b.dataset.lang; renderAll(); return; }
   if (b.id === 'bPdf') return makePdf();
   if (b.id === 'bSave') return saveOffer();
+  if (b.id === 'kiGo') { applyKi($('#kiIn').value); return; }
   if (b.id === 'addItem') { const last = S.inp.items[S.inp.items.length - 1]; S.inp.items.push({ sku: last?.sku, color: last?.color, qty: S.cfg.qtyMin }); fixInputs(); renderForm(); renderSheet(); document.getElementById('i' + (S.inp.items.length - 1) + '_sku')?.focus(); return; }
   if (b.dataset.rm != null) { S.inp.items.splice(+b.dataset.rm, 1); renderForm(); renderSheet(); return; }
   if (b.dataset.dup != null) { const o = S.offers[+b.dataset.dup]; S.inp = JSON.parse(JSON.stringify({ ...S.inp, ...(o.inp || {}) })); Object.assign(S.cust, o.cust || {}); fixInputs(); renderAll(); scrollTo({top:0}); return; }
