@@ -71,6 +71,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .krow{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;width:100%;padding:16px 20px;cursor:pointer}
 .krow:focus-visible{outline:2px solid #000;outline-offset:-2px}.kname{flex:1 1 260px;display:flex;flex-direction:column}.kname b{font-size:17px}
 .kname small,.kstat small{color:var(--mute);font-size:13px}.kstat{display:flex;flex-direction:column;min-width:120px}.chev{font-size:18px}
+.ihead{gap:10px}.ipic img,.ipic .bagico{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#f2f2f2;display:flex;align-items:center;justify-content:center}
 .card{background:#fff;border-radius:16px;box-shadow:0 2px 24px rgba(0,0,0,.06);padding:18px 20px;margin-bottom:18px}
 foot,footer{display:block;background:#000;color:#fff;padding:28px max(4vw,16px);font-size:14px}
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer b{font-size:16px}footer span{color:#ccc}
@@ -125,7 +126,7 @@ const T = {
   w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',choose:'– bitte wählen –',e_color:'Bitte für jede Position eine Farbe wählen.',kiTitle:'Anfrage mit KI auslesen',kiStep1:'1. Anfrage-Mail einfügen',kiBack:'Kunde wünscht auch die Rückseite – bedruckt wird nur die Vorderseite. Bitte dem Kunden mitteilen.',kiAddrRule:'Adresse nicht im KI-Ergebnis, per Regel aus der Mail übernommen',kiMailPh:'Text der Kunden-Mail hier einfügen …',kiStep2:'2. Prompt + Mail kopieren',kiOpen:'Claude öffnen ↗',kiHint2:'In Claude in einen neuen Chat einfügen und senden. Die Antwort (JSON) kopieren und unten einfügen.',kiStep3:'3. Antwort von Claude einfügen',kiCopied:'Kopiert – jetzt in Claude einfügen.',kiNoMail:'Bitte zuerst die Anfrage-Mail einfügen.',kiManual:'Kopieren wurde blockiert. Text ist markiert – bitte mit Strg+C (Mac: Cmd+C) kopieren:',kiHint:'JSON aus dem KI-Assistenten (Prompt v2) einfügen. Die Angaben werden ins Formular übernommen – bitte danach prüfen.',kiApply:'Übernehmen',kiErr:'Kein gültiges JSON.',kiCheck:'Menschliche Prüfung nötig',kiStatus:'Status',kiAnn:'Annahmen',kiMiss:'Fehlt',kiAsk:'Rückfragen an den Kunden',kiNote:'Hinweise',kiNoSku:'Position ohne Modell nicht übernommen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Diese Vorschau blockiert Downloads. So kommen Sie trotzdem zum PDF:',pdfOpen:'PDF in neuem Tab öffnen',pdfWeb:'Angebotsrechner als eigene Webseite öffnen (dort funktioniert der Download)',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
   intern:'Intern – nicht im Kundenangebot',costs:'Herstellkosten gesamt',margin:'Marge',noCosts:'Einkaufspreise nicht verfügbar (fehlende Berechtigung oder keine Kosten für dieses Modell hinterlegt).',
   pdf:'PDF herunterladen',request:'Angebot anfordern',save:'Angebot speichern',saved:'Gespeichert als {no}.',requested:'Danke! Ihre Anfrage {no} ist eingegangen.',needCust:'Bitte Firma und E-Mail angeben.',noDb:'Speichern ist in dieser Ansicht nicht möglich.',
-  hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',kunden:'Kunden',o_needCo:'Bitte mindestens die Firma angeben.',o_open:'Öffnen',o_pdf:'PDF',o_del:'Löschen',o_delQ:'Wirklich löschen?',o_kSearch:'Kunde suchen …',o_kCount:'{n} Angebot(e)',o_kSum:'Summe netto',o_kLast:'Letztes Angebot',o_kEmpty:'Noch keine Kunden. Angebote im Bereich Vertrieb speichern – sie erscheinen hier nach Kunde gruppiert.',o_exp:'Exportieren (JSON)',o_imp:'Importieren (JSON)',o_impOk:'{n} Angebot(e) importiert.',o_impErr:'Datei konnte nicht gelesen werden.',o_store:'Angebote werden in diesem Browser gespeichert. Mit Exportieren/Importieren lassen sich Angebote sichern oder an Kolleginnen und Kollegen weitergeben.',o_noStore:'Dieser Browser erlaubt kein dauerhaftes Speichern – Angebote gehen beim Schliessen verloren. Bitte exportieren.',o_models:'Modelle',o_loaded:'Angebot {no} geladen.',o_recent:'zuletzt gespeichert',status_req:'angefragt',status_off:'erstellt',
+  hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',kunden:'Kunden',k_imp:'Einkaufspreise importieren (JSON)',k_impOk:'Einkaufspreise übernommen und in diesem Browser gespeichert.',k_note:'Nur intern: Die Einkaufspreise werden ausschliesslich in diesem Browser gespeichert und nie veröffentlicht. Sie speisen die Margenanzeige im Bereich Vertrieb.',a_local:'Änderungen werden in diesem Browser gespeichert.',c_img:'Bild-URL',o_needCo:'Bitte mindestens die Firma angeben.',o_open:'Öffnen',o_pdf:'PDF',o_del:'Löschen',o_delQ:'Wirklich löschen?',o_kSearch:'Kunde suchen …',o_kCount:'{n} Angebot(e)',o_kSum:'Summe netto',o_kLast:'Letztes Angebot',o_kEmpty:'Noch keine Kunden. Angebote im Bereich Vertrieb speichern – sie erscheinen hier nach Kunde gruppiert.',o_exp:'Exportieren (JSON)',o_imp:'Importieren (JSON)',o_impOk:'{n} Angebot(e) importiert.',o_impErr:'Datei konnte nicht gelesen werden.',o_store:'Angebote werden in diesem Browser gespeichert. Mit Exportieren/Importieren lassen sich Angebote sichern oder an Kolleginnen und Kollegen weitergeben.',o_noStore:'Dieser Browser erlaubt kein dauerhaftes Speichern – Angebote gehen beim Schliessen verloren. Bitte exportieren.',o_models:'Modelle',o_loaded:'Angebot {no} geladen.',o_recent:'zuletzt gespeichert',status_req:'angefragt',status_off:'erstellt',
   a_title:'Adminbereich',a_save:'Konfiguration speichern',a_export:'Als JSON kopieren',a_reset:'Standardwerte laden',a_dirty:'Ungespeicherte Änderungen',a_saved:'Konfiguration v{v} gespeichert.',a_noedit:'Speichern ist nur für Editoren des Artefakts möglich.',
   a_products:'Warenliste und Preise (netto, EUR)',a_tiers:'Mengenstaffel Taschen',a_ptiers:'Mengenstaffel Druck (EUR pro Farbe, Position und Stück)',a_countries:'Länder, MwSt., Währung, Transport (Verkauf je Palette, EUR)',a_rules:'Regeln',a_company:'Firma und Konditionen',a_costs:'Einkaufspreise (intern, EUR)',a_add:'+ Zeile',
   c_sku:'Art.-Nr.',c_name:'Name',c_listNet:'Listenpreis netto',c_colors:'Farben (Komma)',c_perCarton:'Stk./Karton',c_cartonsPerPallet:'Kartons/Palette',c_active:'Aktiv',c_from:'ab Stück',c_disc:'Rabatt %',c_price:'Preis',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'MwSt. %',c_currency:'Währung',c_rate:'Kurs je EUR',c_pallet:'Palette',c_rc:'Reverse Charge',c_noteDE:'Hinweis DE',c_noteEN:'Hinweis EN',
@@ -144,7 +145,7 @@ const T = {
   w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',choose:'– please choose –',e_color:'Please choose a colour for every item.',kiTitle:'Read request with AI',kiStep1:'1. Paste the request email',kiBack:'Customer also wants the back printed – only the front is printed. Please inform the customer.',kiAddrRule:'Address missing in AI result, taken from the email by rule',kiMailPh:'Paste the customer email here …',kiStep2:'2. Copy prompt + email',kiOpen:'Open Claude ↗',kiHint2:'Paste into a new Claude chat and send. Copy the answer (JSON) and paste it below.',kiStep3:'3. Paste Claude\'s answer',kiCopied:'Copied – now paste it into Claude.',kiNoMail:'Please paste the request email first.',kiManual:'Copying was blocked. The text is selected – please copy with Ctrl+C (Mac: Cmd+C):',kiHint:'Paste the JSON from the AI assistant (prompt v2). Values are copied into the form – please review them afterwards.',kiApply:'Apply',kiErr:'Not valid JSON.',kiCheck:'Human review required',kiStatus:'Status',kiAnn:'Assumptions',kiMiss:'Missing',kiAsk:'Questions for the customer',kiNote:'Notes',kiNoSku:'Item without model not imported',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'This preview blocks downloads. To get the PDF anyway:',pdfOpen:'Open PDF in a new tab',pdfWeb:'Open the quote calculator as its own web page (download works there)',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
   intern:'Internal – not shown to customers',costs:'Total cost',margin:'Margin',noCosts:'Purchase prices not available (no permission or no cost entered for this model).',
   pdf:'Download PDF',request:'Request quotation',save:'Save quotation',saved:'Saved as {no}.',requested:'Thank you! Your request {no} has been received.',needCust:'Please enter company and email.',noDb:'Saving is not available in this view.',
-  hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',kunden:'Customers',o_needCo:'Please enter at least the company.',o_open:'Open',o_pdf:'PDF',o_del:'Delete',o_delQ:'Really delete?',o_kSearch:'Search customer …',o_kCount:'{n} quotation(s)',o_kSum:'Total net',o_kLast:'Latest quotation',o_kEmpty:'No customers yet. Save quotations in the Sales area – they appear here grouped by customer.',o_exp:'Export (JSON)',o_imp:'Import (JSON)',o_impOk:'{n} quotation(s) imported.',o_impErr:'File could not be read.',o_store:'Quotations are stored in this browser. Use export/import to back them up or pass them on to colleagues.',o_noStore:'This browser does not allow permanent storage – quotations are lost when closing. Please export.',o_models:'Models',o_loaded:'Quotation {no} loaded.',o_recent:'last saved',status_req:'requested',status_off:'created',
+  hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',kunden:'Customers',k_imp:'Import purchase prices (JSON)',k_impOk:'Purchase prices applied and stored in this browser.',k_note:'Internal only: purchase prices are stored in this browser only and never published. They feed the margin display in the Sales area.',a_local:'Changes are stored in this browser.',c_img:'Image URL',o_needCo:'Please enter at least the company.',o_open:'Open',o_pdf:'PDF',o_del:'Delete',o_delQ:'Really delete?',o_kSearch:'Search customer …',o_kCount:'{n} quotation(s)',o_kSum:'Total net',o_kLast:'Latest quotation',o_kEmpty:'No customers yet. Save quotations in the Sales area – they appear here grouped by customer.',o_exp:'Export (JSON)',o_imp:'Import (JSON)',o_impOk:'{n} quotation(s) imported.',o_impErr:'File could not be read.',o_store:'Quotations are stored in this browser. Use export/import to back them up or pass them on to colleagues.',o_noStore:'This browser does not allow permanent storage – quotations are lost when closing. Please export.',o_models:'Models',o_loaded:'Quotation {no} loaded.',o_recent:'last saved',status_req:'requested',status_off:'created',
   a_title:'Admin',a_save:'Save configuration',a_export:'Copy as JSON',a_reset:'Load defaults',a_dirty:'Unsaved changes',a_saved:'Configuration v{v} saved.',a_noedit:'Only editors of this artifact can save.',
   a_products:'Product list and prices (net, EUR)',a_tiers:'Volume tiers, bags',a_ptiers:'Volume tiers, printing (EUR per colour, position and piece)',a_countries:'Countries, VAT, currency, shipping (sale price per pallet, EUR)',a_rules:'Rules',a_company:'Company and terms',a_costs:'Purchase prices (internal, EUR)',a_add:'+ Row',
   c_sku:'SKU',c_name:'Name',c_listNet:'List price net',c_colors:'Colours (comma)',c_perCarton:'Pcs/carton',c_cartonsPerPallet:'Cartons/pallet',c_active:'Active',c_from:'from pcs',c_disc:'Discount %',c_price:'Price',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'VAT %',c_currency:'Currency',c_rate:'Rate per EUR',c_pallet:'Pallet',c_rc:'Reverse charge',c_noteDE:'Note DE',c_noteEN:'Note EN',
@@ -197,7 +198,7 @@ function renderForm() {
      <button type="button" class="btn alt" id="kiGo" style="margin-top:8px">${t('kiApply')}</button><div id="kiOut">${kiReview()}</div></details>` : ''}
    <h3>${t('items')}</h3>
    ${i.items.map((it, k) => `<div class="item">
-     <div class="ihead"><b>${k + 1}.</b>${i.items.length > 1 ? `<button type="button" class="x" data-rm="${k}" aria-label="${t('rmItem')}">×</button>` : ''}</div>
+     <div class="ihead"><span class="ipic">${bagPic(prodOf(it.sku))}</span><b>${k + 1}. ${esc(prodOf(it.sku)?.name || '')}</b><span class="sp"></span>${i.items.length > 1 ? `<button type="button" class="x" data-rm="${k}" aria-label="${t('rmItem')}">×</button>` : ''}</div>
      <label for="i${k}_sku">${t('model')}</label><select id="i${k}_sku" data-i="${k}" data-f="sku">${it.sku ? '' : `<option value="" selected>${t('choose')}</option>`}${opts(models, it.sku)}</select>
      <div class="row2"><div><label for="i${k}_color">${t('color')}</label><select id="i${k}_color" data-i="${k}" data-f="color">${it.color ? '' : `<option value="" selected>${t('choose')}</option>`}${opts(colorsOf(prodOf(it.sku)).map(x => [x, x]), it.color)}</select></div>
      <div><label for="i${k}_qty">${t('qty')}</label><input id="i${k}_qty" data-i="${k}" data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="${esc(it.qty)}"></div></div></div>`).join('')}
@@ -261,6 +262,10 @@ function applyKi(txt) {
     if (!S.cust.city && a.plz_ort) { S.cust.city = a.plz_ort; (k.annahmen ||= []).push(t('kiAddrRule') + ': ' + a.plz_ort); } }
   S.ki = k; fixInputs(); renderForm(); renderSheet();
 }
+const bagPic = p => { const u = String(p?.img || '');
+  if (/^https:\/\//.test(u)) return `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'bagico',innerHTML:BAG_SVG}))">`;
+  return `<span class="bagico">${BAG_SVG}</span>`; };
+const BAG_SVG = '<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M14 13c0-5 3-8 6-8s6 3 6 8" fill="none" stroke="#000" stroke-width="2"/><path d="M8 13h24l3 23H5z" fill="#000"/><rect x="13" y="20" width="14" height="7" rx="1" fill="#fff"/></svg>';
 const tierChips = tq => { const tr = [...S.cfg.bagTiers].sort((a,b)=>a.from-b.from);
   return tr.map((x, k) => `<span class="${tq != null && tq >= x.from && (!tr[k+1] || tq < tr[k+1].from) ? 'on' : ''}">${esc(num(x.from))}+ · ${esc(x.disc)} %</span>`).join(''); };
 
@@ -303,7 +308,7 @@ function renderSheet() {
 
 
 // ---------- Angebote speichern (Browser) ----------
-const OKEY = 'bibbag_angebote_v1';
+const OKEY = 'bibbag_angebote_v1', CKEY = 'bibbag_config_v1', KKEY = 'bibbag_kosten_v1';
 let MEM = null; // Rückfall, wenn localStorage fehlt
 const loadOffers = () => { if (MEM) return MEM; try { return JSON.parse(localStorage.getItem(OKEY) || '[]'); } catch { MEM = []; return MEM; } };
 const storeOffers = list => { try { localStorage.setItem(OKEY, JSON.stringify(list)); return true; } catch { MEM = list; return false; } };
@@ -384,14 +389,15 @@ const fld = (root, path, label, ty = 's', area = false) => { const v = getP(root
 function renderAdmin() {
   const a = $('#vAdmin'); a.hidden = S.role !== 'admin'; if (a.hidden) return;
   const cfg = S.cfg;
-  const costs = S.costs ? `<div class="card"><h2>${t('a_costs')}</h2><div class="row2">${cfg.products.map(p => fld('costs', 'products.' + p.sku, t('k_prod', {n: p.name + ' (' + p.sku + ')'}), 'n')).join('')}
+  if (!S.costs) S.costs = { products: {}, printCost: null, setupCost: null, palletCost: {} };
+  const costs = true ? `<div class="card"><div class="khead"><h2>${t('a_costs')}</h2><div class="sp"></div><label class="btn alt" style="margin:0">${t('k_imp')}<input type="file" id="kImp" accept=".json,application/json" hidden></label></div><p class="hint">${t('k_note')}</p><div class="row2">${cfg.products.map(p => fld('costs', 'products.' + p.sku, t('k_prod', {n: p.name + ' (' + p.sku + ')'}), 'n')).join('')}
      ${fld('costs', 'printCost', t('k_printCost'), 'n')}${fld('costs', 'setupCost', t('k_setupCost'), 'n')}${cfg.countries.map(c => fld('costs', 'palletCost.' + c.code, t('k_pallet', {c: c.code}), 'n')).join('')}</div></div>`
     : `<div class="card"><h2>${t('a_costs')}</h2><p class="hint">${t('noCosts')}</p></div>`;
   a.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px"><h2 style="font-size:32px">${t('a_title')}</h2><div class="sp"></div>
     ${S.dirty ? `<span class="hint" style="color:var(--red)">${t('a_dirty')}</span>` : `<span class="hint">v${esc(cfg.version)}</span>`}
-    <button class="btn red" id="aSave" ${S.db && S.canEdit !== false ? '' : 'disabled'}>${t('a_save')}</button><button class="btn alt" id="aExport">${t('a_export')}</button><button class="btn alt" id="aReset">${t('a_reset')}</button></div>
-   ${S.canEdit === false || !S.db ? `<div class="msg w" style="margin-bottom:18px">${t('a_noedit')}</div>` : ''}
-   <div class="card"><h2>${t('a_products')}</h2>${edTable('cfg', 'products', [['sku','s'],['name','s'],['listNet','n'],['colors','s'],['perCarton','n'],['cartonsPerPallet','n'],['active','b']])}</div>
+    <button class="btn red" id="aSave" ${S.canEdit !== false ? '' : 'disabled'}>${t('a_save')}</button><button class="btn alt" id="aExport">${t('a_export')}</button><button class="btn alt" id="aReset">${t('a_reset')}</button></div>
+   ${S.canEdit === false ? `<div class="msg w" style="margin-bottom:18px">${t('a_noedit')}</div>` : ''}${!S.db ? `<p class="hint" style="margin:-8px 0 16px">${t('a_local')}</p>` : ''}
+   <div class="card"><h2>${t('a_products')}</h2>${edTable('cfg', 'products', [['sku','s'],['name','s'],['listNet','n'],['colors','s'],['perCarton','n'],['cartonsPerPallet','n'],['img','s'],['active','b']])}</div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px">
     <div class="card"><h2>${t('a_tiers')}</h2>${edTable('cfg', 'bagTiers', [['from','n'],['disc','n']])}</div>
     <div class="card"><h2>${t('a_ptiers')}</h2>${edTable('cfg', 'printTiers', [['from','n'],['price','n']])}</div></div>
@@ -447,6 +453,9 @@ document.addEventListener('click', async e => {
 const onField = e => {
   const el = e.target;
   if (el.id === 'kSearch') { S.ksearch = el.value; if (e.type === 'input') { renderKunden(); const f = $('#kSearch'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); } return; }
+  if (el.id === 'kImp') { if (e.type === 'change' && el.files[0]) el.files[0].text().then(txt => { try { const d = JSON.parse(txt); const k = d.costs || d; if (!k.products) throw 0;
+      S.costs = { products: { ...k.products }, printCost: k.printCost ?? null, setupCost: k.setupCost ?? null, palletCost: { ...(k.palletCost || {}) } };
+      try { localStorage.setItem(KKEY, JSON.stringify(S.costs)); } catch {} toast(t('k_impOk')); renderAll(); } catch { toast(t('o_impErr')); } }); return; }
   if (el.id === 'oImp') { if (e.type === 'change' && el.files[0]) importOffers(el.files[0]); return; }
   if (el.closest && el.closest('#form') && (el.dataset.f || el.dataset.k || el.dataset.c) && S.offerNo) { S.offerNo = null; S.offerDate = null; }
   if (el.dataset.f) { const it = S.inp.items[+el.dataset.i], f = el.dataset.f; if (!it) return;
@@ -469,8 +478,9 @@ document.addEventListener('input', onField); document.addEventListener('change',
 
 // ---------- Persistenz ----------
 async function saveCfg() {
-  if (!S.db) return toast(t('noDb'));
   const next = JSON.parse(JSON.stringify(S.cfg)); next.version = (Number(next.version) || 0) + 1; next.savedAt = new Date().toISOString();
+  if (!S.db) { let ok = true; try { localStorage.setItem(CKEY, JSON.stringify(next)); if (S.costs) localStorage.setItem(KKEY, JSON.stringify(S.costs)); } catch { ok = false; }
+    S.cfg = next; S.dirty = false; toast(ok ? t('a_saved', {v: next.version}) : t('o_noStore')); renderAll(); return; }
   try { await S.db.doc('config/public').set(next); if (S.costs) await S.db.doc('internal/costs').set(JSON.parse(JSON.stringify(S.costs)));
     S.cfg = next; S.dirty = false; toast(t('a_saved', {v: next.version})); renderAdmin();
   } catch (err) { if (err?.code === 'invalid_argument') S.canEdit = false; toast((err?.code || 'Fehler') + ': ' + (err?.message || '')); renderAdmin(); }
@@ -518,6 +528,8 @@ async function makePdf() {
 }
 
 // ---------- Start ----------
+try { const c = JSON.parse(localStorage.getItem(CKEY) || 'null'); if (c && Array.isArray(c.products)) { c.products.forEach(p => { const d = DEFAULT_CFG.products.find(x => x.sku === p.sku); if (d && p.img == null) p.img = d.img; }); S.cfg = c; } } catch {}
+try { const k = JSON.parse(localStorage.getItem(KKEY) || 'null'); if (k && k.products) S.costs = k; } catch {}
 fixInputs(); renderAll();
 (async () => {
   if (!window.claude?.use) return;

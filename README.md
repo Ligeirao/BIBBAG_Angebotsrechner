@@ -32,6 +32,9 @@ node test/test.js     # Tests ausführen
 
 ## Einkaufspreise gehören nicht in dieses Repository
 
+Im Rechner: Admin → «Einkaufspreise importieren (JSON)». Die Werte werden nur im jeweiligen Browser gespeichert (localStorage) und speisen die Margenanzeige. Konfigurationsänderungen im Admin werden ebenfalls im Browser gespeichert. Pro Modell kann im Admin eine Bild-URL (https) hinterlegt werden; ohne Bild erscheint ein neutrales Taschensymbol.
+
+
 Das Repository ist öffentlich. Echte Herstellkosten deshalb nur lokal in `seed/costs.json` ablegen (steht in `.gitignore`) oder direkt im Adminbereich pflegen. Im Prototyp liegen sie in einem Datenbereich, den nur Editoren lesen können. Im Echtbetrieb muss die Margenberechnung auf dem Server laufen.
 
 ## Rechenregeln
