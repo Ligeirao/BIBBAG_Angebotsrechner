@@ -12,6 +12,10 @@ In der Ansicht Vertrieb: Anfrage-Mail einfügen → «Prompt + Mail kopieren» �
 
 «Angebot speichern» legt das Angebot mit Nummer und Datum im Browser ab (localStorage). Die Historie zeigt die letzten Angebote; im Bereich «Kunden» sind die Angebote je Kunde gruppiert (öffnen, PDF erneut erzeugen, löschen). Mit Export/Import (JSON) lassen sich Angebote sichern oder weitergeben. Für den Echtbetrieb gehört die Speicherung in eine Datenbank (z. B. Dataverse).
 
+## Status und Auswertung
+
+Jedes gespeicherte Angebot hat einen Status (erstellt, versendet, gewonnen, verloren mit Grund), der in Historie und Kundenbereich gesetzt wird. Beim Speichern werden Verkaufs- und Einkaufspreise je Position mitgespeichert, damit Margen historisch stimmen. Der Bereich «Auswertung» zeigt Kennzahlen (Anzahl, Volumen, Abschlussquote, Deckungsbeitrag), Angebotstrichter, Angebote pro Monat, Taschen mit Menge/VK/EK/Marge, Top-Kunden, Nachfassliste, Verlustgründe und Hebel (Sonderrabatt, KI-Import). «CSV exportieren» liefert eine Zeile je Angebotsposition für Excel oder Power BI. «Demodaten laden» erzeugt 40 fiktive, als Demo markierte Angebote.
+
 ## Aufbau
 
 | Pfad | Inhalt |
