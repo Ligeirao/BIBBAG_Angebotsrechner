@@ -92,7 +92,6 @@ footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28
         <div id="actMsg"></div>
       </div>
     </div>
-    <section id="vHist" hidden style="margin-top:40px"></section>
   </section>
   <section id="vAdmin" hidden></section>
 </main>
@@ -107,14 +106,14 @@ footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28
 const PAGES_URL = 'https://ligeirao.github.io/BIBBAG_Angebotsrechner/';
 const T = {
  de:{title:'Angebotsrechner',bar:'Angebote für Shops, Unternehmen und Marketingabteilungen',kunde:'Kunde',vertrieb:'Vertrieb',admin:'Admin',
-  proto:'Prototyp: Die Rollen werden hier zum Testen umgeschaltet. Einkaufspreise liegen in einem geschützten Datenbereich und sind nur für Editoren lesbar.',
-  model:'Modell',color:'Farbe',qty:'Menge (Stück)',print:'Logo im Siebdruck',colors:'Anzahl Logofarben',positions:'Druckpositionen',posHint:'z. B. Vorder- und Rückseite = 2. Pro Farbe und Position eine Schablone.',
+  proto:'Prototyp für den Vertrieb der BIBBAG Schweiz GmbH (fiktiv). Alle Daten sind Beispielwerte.',
+  model:'Modell',color:'Farbe',qty:'Menge (Stück)',print:'Logo im Siebdruck',colors:'Anzahl Logofarben',positions:'Druckpositionen',posHint:'Bedruckt wird nur die Vorderseite. Pro Logofarbe eine Schablone.',_alt1:'z. B. Vorder- und Rückseite = 2. Pro Farbe und Position eine Schablone.',
   country:'Lieferland',extra:'Sonderrabatt (%)',extraHint:'Zusätzlich zur Mengenstaffel, max. {m} %.',cust:'Kundendaten',company:'Firma',contact:'Ansprechpartner',email:'E-Mail',street:'Strasse, Nr.',city:'PLZ, Ort',vatId:'USt-IdNr. / UID',
   offer:'Angebot',no:'Nr.',date:'Datum',valid:'gültig bis',netTotal:'Angebotssumme netto',pos:'Position',q:'Menge',unit:'Einzelpreis',sum:'Gesamt',
-  l_bags:'{n} ({sku}), {c}, inkl. {d} % Mengenrabatt',l_print:'Siebdruck {k} Farbe(n) × {p} Position(en)',l_setup:'Siebdruckschablonen (je Farbe und Position)',l_transport:'Transport: {pal} Palette(n), {car} Kartons nach {land}',
+  l_bags:'{n} ({sku}), {c}, inkl. {d} % Mengenrabatt',l_bags2:'{n} ({sku}), {c}, inkl. {d} % Mengenrabatt + {x} % Sonderrabatt',l_print:'Siebdruck {k} Farbe(n), Vorderseite',l_setup:'Siebdruckschablonen (je Logofarbe)',l_transport:'Transport: {pal} Palette(n), {car} Kartons nach {land}',
   net:'Netto',vat:'MwSt. {r} %',rc:'Reverse Charge, 0 %',gross:'Brutto',tierNext:'Ab {f} Stück: {d} % Rabatt (noch {m} Stück).',tiers:'Mengenstaffel',
   e_product:'Bitte ein Modell wählen.',e_country:'Bitte ein Lieferland wählen.',e_qty:'Menge muss eine ganze Zahl grösser 0 sein.',e_qtyMin:'Mindestmenge {min} Stück.',e_qtyMax:'Über {max} Stück erstellen wir ein individuelles Angebot. Bitte Anfrage senden.',e_colors:'Logofarben: 1 bis {mc}.',e_positions:'Druckpositionen: 1 bis {mp}.',
-  w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',choose:'– bitte wählen –',e_color:'Bitte für jede Position eine Farbe wählen.',kiTitle:'Anfrage mit KI auslesen',kiStep1:'1. Anfrage-Mail einfügen',kiAddrRule:'Adresse nicht im KI-Ergebnis, per Regel aus der Mail übernommen',kiMailPh:'Text der Kunden-Mail hier einfügen …',kiStep2:'2. Prompt + Mail kopieren',kiOpen:'Claude öffnen ↗',kiHint2:'In Claude in einen neuen Chat einfügen und senden. Die Antwort (JSON) kopieren und unten einfügen.',kiStep3:'3. Antwort von Claude einfügen',kiCopied:'Kopiert – jetzt in Claude einfügen.',kiNoMail:'Bitte zuerst die Anfrage-Mail einfügen.',kiManual:'Kopieren wurde blockiert. Text ist markiert – bitte mit Strg+C (Mac: Cmd+C) kopieren:',kiHint:'JSON aus dem KI-Assistenten (Prompt v2) einfügen. Die Angaben werden ins Formular übernommen – bitte danach prüfen.',kiApply:'Übernehmen',kiErr:'Kein gültiges JSON.',kiCheck:'Menschliche Prüfung nötig',kiStatus:'Status',kiAnn:'Annahmen',kiMiss:'Fehlt',kiAsk:'Rückfragen an den Kunden',kiNote:'Hinweise',kiNoSku:'Position ohne Modell nicht übernommen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Diese Vorschau blockiert Downloads. So kommen Sie trotzdem zum PDF:',pdfOpen:'PDF in neuem Tab öffnen',pdfWeb:'Angebotsrechner als eigene Webseite öffnen (dort funktioniert der Download)',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
+  w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',choose:'– bitte wählen –',e_color:'Bitte für jede Position eine Farbe wählen.',kiTitle:'Anfrage mit KI auslesen',kiStep1:'1. Anfrage-Mail einfügen',kiBack:'Kunde wünscht auch die Rückseite – bedruckt wird nur die Vorderseite. Bitte dem Kunden mitteilen.',kiAddrRule:'Adresse nicht im KI-Ergebnis, per Regel aus der Mail übernommen',kiMailPh:'Text der Kunden-Mail hier einfügen …',kiStep2:'2. Prompt + Mail kopieren',kiOpen:'Claude öffnen ↗',kiHint2:'In Claude in einen neuen Chat einfügen und senden. Die Antwort (JSON) kopieren und unten einfügen.',kiStep3:'3. Antwort von Claude einfügen',kiCopied:'Kopiert – jetzt in Claude einfügen.',kiNoMail:'Bitte zuerst die Anfrage-Mail einfügen.',kiManual:'Kopieren wurde blockiert. Text ist markiert – bitte mit Strg+C (Mac: Cmd+C) kopieren:',kiHint:'JSON aus dem KI-Assistenten (Prompt v2) einfügen. Die Angaben werden ins Formular übernommen – bitte danach prüfen.',kiApply:'Übernehmen',kiErr:'Kein gültiges JSON.',kiCheck:'Menschliche Prüfung nötig',kiStatus:'Status',kiAnn:'Annahmen',kiMiss:'Fehlt',kiAsk:'Rückfragen an den Kunden',kiNote:'Hinweise',kiNoSku:'Position ohne Modell nicht übernommen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Diese Vorschau blockiert Downloads. So kommen Sie trotzdem zum PDF:',pdfOpen:'PDF in neuem Tab öffnen',pdfWeb:'Angebotsrechner als eigene Webseite öffnen (dort funktioniert der Download)',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
   intern:'Intern – nicht im Kundenangebot',costs:'Herstellkosten gesamt',margin:'Marge',noCosts:'Einkaufspreise nicht verfügbar (fehlende Berechtigung oder keine Kosten für dieses Modell hinterlegt).',
   pdf:'PDF herunterladen',request:'Angebot anfordern',save:'Angebot speichern',saved:'Gespeichert als {no}.',requested:'Danke! Ihre Anfrage {no} ist eingegangen.',needCust:'Bitte Firma und E-Mail angeben.',noDb:'Speichern ist in dieser Ansicht nicht möglich.',
   hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',status_req:'angefragt',status_off:'erstellt',
@@ -126,14 +125,14 @@ const T = {
   k_printCost:'Druck Einkauf je Farbe/Position/Stück',k_setupCost:'Schablone Einkauf',k_pallet:'Palette Einkauf {c}',k_prod:'Herstellkosten {n}',
   p_terms:'Konditionen',p_pay:'Zahlung',p_lead:'Lieferzeit',p_validity:'Dieses Angebot ist gültig bis {d}.',p_cfg:'Kalkulationsbasis v{v}',p_for:'Angebot für'},
  en:{title:'Quote calculator',bar:'Quotations for shops, companies and marketing teams',kunde:'Customer',vertrieb:'Sales',admin:'Admin',
-  proto:'Prototype: switch roles here for testing. Purchase prices are kept in a protected data area that only editors can read.',
-  model:'Model',color:'Colour',qty:'Quantity (pcs)',print:'Screen-printed logo',colors:'Logo colours',positions:'Print positions',posHint:'e.g. front and back = 2. One screen per colour and position.',
+  proto:'Prototype for the sales team of BIBBAG Schweiz GmbH (fictitious). All data are sample values.',
+  model:'Model',color:'Colour',qty:'Quantity (pcs)',print:'Screen-printed logo',colors:'Logo colours',positions:'Print positions',posHint:'Only the front is printed. One screen per logo colour.',_alt2:'e.g. front and back = 2. One screen per colour and position.',
   country:'Delivery country',extra:'Special discount (%)',extraHint:'On top of volume pricing, max. {m} %.',cust:'Customer details',company:'Company',contact:'Contact person',email:'Email',street:'Street, no.',city:'Postcode, city',vatId:'VAT ID',
   offer:'Quotation',no:'No.',date:'Date',valid:'valid until',netTotal:'Total net',pos:'Item',q:'Qty',unit:'Unit price',sum:'Total',
-  l_bags:'{n} ({sku}), {c}, incl. {d} % volume discount',l_print:'Screen print {k} colour(s) × {p} position(s)',l_setup:'Printing screens (per colour and position)',l_transport:'Shipping: {pal} pallet(s), {car} cartons to {land}',
+  l_bags:'{n} ({sku}), {c}, incl. {d} % volume discount',l_bags2:'{n} ({sku}), {c}, incl. {d} % volume discount + {x} % special discount',l_print:'Screen print {k} colour(s), front',l_setup:'Printing screens (per logo colour)',l_transport:'Shipping: {pal} pallet(s), {car} cartons to {land}',
   net:'Net',vat:'VAT {r} %',rc:'Reverse charge, 0 %',gross:'Gross',tierNext:'From {f} pcs: {d} % discount ({m} pcs to go).',tiers:'Volume pricing',
   e_product:'Please choose a model.',e_country:'Please choose a delivery country.',e_qty:'Quantity must be a whole number above 0.',e_qtyMin:'Minimum order {min} pcs.',e_qtyMax:'Above {max} pcs we prepare an individual quote. Please send a request.',e_colors:'Logo colours: 1 to {mc}.',e_positions:'Print positions: 1 to {mp}.',
-  w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',choose:'– please choose –',e_color:'Please choose a colour for every item.',kiTitle:'Read request with AI',kiStep1:'1. Paste the request email',kiAddrRule:'Address missing in AI result, taken from the email by rule',kiMailPh:'Paste the customer email here …',kiStep2:'2. Copy prompt + email',kiOpen:'Open Claude ↗',kiHint2:'Paste into a new Claude chat and send. Copy the answer (JSON) and paste it below.',kiStep3:'3. Paste Claude\'s answer',kiCopied:'Copied – now paste it into Claude.',kiNoMail:'Please paste the request email first.',kiManual:'Copying was blocked. The text is selected – please copy with Ctrl+C (Mac: Cmd+C):',kiHint:'Paste the JSON from the AI assistant (prompt v2). Values are copied into the form – please review them afterwards.',kiApply:'Apply',kiErr:'Not valid JSON.',kiCheck:'Human review required',kiStatus:'Status',kiAnn:'Assumptions',kiMiss:'Missing',kiAsk:'Questions for the customer',kiNote:'Notes',kiNoSku:'Item without model not imported',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'This preview blocks downloads. To get the PDF anyway:',pdfOpen:'Open PDF in a new tab',pdfWeb:'Open the quote calculator as its own web page (download works there)',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
+  w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',choose:'– please choose –',e_color:'Please choose a colour for every item.',kiTitle:'Read request with AI',kiStep1:'1. Paste the request email',kiBack:'Customer also wants the back printed – only the front is printed. Please inform the customer.',kiAddrRule:'Address missing in AI result, taken from the email by rule',kiMailPh:'Paste the customer email here …',kiStep2:'2. Copy prompt + email',kiOpen:'Open Claude ↗',kiHint2:'Paste into a new Claude chat and send. Copy the answer (JSON) and paste it below.',kiStep3:'3. Paste Claude\'s answer',kiCopied:'Copied – now paste it into Claude.',kiNoMail:'Please paste the request email first.',kiManual:'Copying was blocked. The text is selected – please copy with Ctrl+C (Mac: Cmd+C):',kiHint:'Paste the JSON from the AI assistant (prompt v2). Values are copied into the form – please review them afterwards.',kiApply:'Apply',kiErr:'Not valid JSON.',kiCheck:'Human review required',kiStatus:'Status',kiAnn:'Assumptions',kiMiss:'Missing',kiAsk:'Questions for the customer',kiNote:'Notes',kiNoSku:'Item without model not imported',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'This preview blocks downloads. To get the PDF anyway:',pdfOpen:'Open PDF in a new tab',pdfWeb:'Open the quote calculator as its own web page (download works there)',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
   intern:'Internal – not shown to customers',costs:'Total cost',margin:'Margin',noCosts:'Purchase prices not available (no permission or no cost entered for this model).',
   pdf:'Download PDF',request:'Request quotation',save:'Save quotation',saved:'Saved as {no}.',requested:'Thank you! Your request {no} has been received.',needCust:'Please enter company and email.',noDb:'Saving is not available in this view.',
   hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',status_req:'requested',status_off:'created',
@@ -147,7 +146,7 @@ const T = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
-const S = { role:'kunde', lang:'de', cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), costs:null, dirty:false, canEdit:null, db:null, dl:null, offers:[], histSub:null,
+const S = { role:'vertrieb', lang:'de', cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), costs:null, dirty:false, canEdit:null, db:null, dl:null, offers:[], histSub:null,
   inp:{ items:[{ sku:'BB02M', color:'schwarz', qty:1000 }], print:true, colors:2, positions:1, country:'CH', extraDisc:0, vatId:'' },
   cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null, ki:null, mail:'' };
 const t = (k, v={}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
@@ -166,7 +165,7 @@ const tierQtyNow = () => S.cfg.tierBasis === 'position' ? null : totalQty();
 const colorsOf = p => String(p?.colors || '').split(',').map(s => s.trim()).filter(Boolean);
 const lineText = (l, r) => {
   const c = ctry();
-  if (l.key === 'bags') return t('l_bags', {n:l.name, sku:l.sku, c:l.color, d:l.disc});
+  if (l.key === 'bags') return l.disc > l.tierDisc ? t('l_bags2', {n:l.name, sku:l.sku, c:l.color, d:l.tierDisc, x:+(l.disc - l.tierDisc).toFixed(2)}) : t('l_bags', {n:l.name, sku:l.sku, c:l.color, d:l.disc});
   if (l.key === 'print') return t('l_print', {k:l.colors, p:l.positions});
   if (l.key === 'setup') return t('l_setup');
   return t('l_transport', {pal:l.qty, car:l.cartons, land: S.lang === 'en' ? c.nameEN : c.nameDE});
@@ -175,12 +174,12 @@ const msgText = (k, r) => t(k, {min:num(S.cfg.qtyMin), max:num(S.cfg.qtyMax), mc
 
 
 function renderForm() {
-  const c = S.cfg, i = S.inp, sales = S.role !== 'kunde', tq = tierQtyNow();
+  const c = S.cfg, i = S.inp, sales = true, tq = tierQtyNow();
   const opts = (arr, val) => arr.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(l)}</option>`).join('');
   const models = c.products.filter(x => x.active).map(x => [x.sku, x.name]);
   $('#form').innerHTML = `
    <h2>${esc(t('offer'))}</h2>
-   ${sales ? `<details class="ki"${S.ki || S.mail ? ' open' : ''}><summary>${t('kiTitle')} <span class="pv">Prompt v2.1</span></summary>
+   ${sales ? `<details class="ki"${S.ki || S.mail ? ' open' : ''}><summary>${t('kiTitle')} <span class="pv">Prompt v2.2</span></summary>
      <label for="mailIn">${t('kiStep1')}</label><textarea id="mailIn" data-m="1" rows="5" placeholder="${esc(t('kiMailPh'))}">${esc(S.mail)}</textarea>
      <div class="kirow"><button type="button" class="btn" id="kiCopy">${t('kiStep2')}</button><a class="btn alt" href="https://claude.ai/new" target="_blank" rel="noopener">${t('kiOpen')}</a></div>
      <div class="hint">${t('kiHint2')}</div><div id="kiCopyOut"></div>
@@ -196,9 +195,7 @@ function renderForm() {
    <div class="hint" id="totLine">${t('totalQty')}: ${esc(num(totalQty()))}</div>
    <div class="tiers" aria-label="${t('tiers')}">${tierChips(tq)}</div>
    <label class="chk"><input type="checkbox" data-k="print" ${i.print ? 'checked' : ''}> ${t('print')}</label>
-   <div class="row2" ${i.print ? '' : 'hidden'}><div><label for="f_cols">${t('colors')}</label><input id="f_cols" data-k="colors" type="number" min="1" max="${esc(c.maxColors)}" step="1" value="${esc(i.colors)}"></div>
-   <div><label for="f_pos">${t('positions')}</label><input id="f_pos" data-k="positions" type="number" min="1" max="${esc(c.maxPositions)}" step="1" value="${esc(i.positions)}"></div></div>
-   ${i.print ? `<div class="hint">${t('posHint')}</div>` : ''}
+   <div ${i.print ? '' : 'hidden'}><label for="f_cols">${t('colors')}</label><input id="f_cols" data-k="colors" type="number" min="1" max="${esc(c.maxColors)}" step="1" value="${esc(i.colors)}"><div class="hint">${t('posHint')}</div></div>
    <label for="f_ctry">${t('country')}</label><select id="f_ctry" data-k="country">${opts(c.countries.map(x => [x.code, S.lang === 'en' ? x.nameEN : x.nameDE]), i.country)}</select>
    ${sales ? `<label for="f_extra">${t('extra')}</label><input id="f_extra" data-k="extraDisc" type="number" min="0" max="${esc(c.maxExtraDisc)}" step="0.5" value="${esc(i.extraDisc)}"><div class="hint">${t('extraHint', {m:c.maxExtraDisc})}</div>` : ''}
    <h3>${t('cust')}</h3>
@@ -244,7 +241,7 @@ function applyKi(txt) {
   const l = k.logo || {};
   if (l.druck != null) S.inp.print = !!l.druck;
   if (l.farben != null) S.inp.colors = Number(l.farben);
-  if (l.positionen != null) S.inp.positions = Number(l.positionen);
+  if (Number(l.positionen) > 1) (k.hinweise ||= []).push(t('kiBack'));
   if (k.land) S.inp.country = k.land;
   S.inp.vatId = k.uid || '';
   S.cust.company = k.firma || ''; S.cust.contact = k.kontakt || ''; S.cust.email = k.email || ''; S.cust.street = k.strasse || ''; S.cust.city = k.plz_ort || '';
@@ -257,13 +254,13 @@ function applyKi(txt) {
 const tierChips = tq => { const tr = [...S.cfg.bagTiers].sort((a,b)=>a.from-b.from);
   return tr.map((x, k) => `<span class="${tq != null && tq >= x.from && (!tr[k+1] || tq < tr[k+1].from) ? 'on' : ''}">${esc(num(x.from))}+ · ${esc(x.disc)} %</span>`).join(''); };
 
-function result() { return calc(S.cfg, S.role === 'kunde' ? null : S.costs, S.inp); }
+function result() { return calc(S.cfg, S.costs, S.inp); }
 
 function renderSheet() {
   const r = result(), c = ctry(), cfg = S.cfg;
   if (S.inp.items.some(it => it.sku && !it.color) && !r.errors.includes('color')) r.errors.push('color');
   const errs = r.errors.map(e => `<div class="msg e">${esc(msgText('e_' + e, r))}</div>`).join('');
-  const warns = r.warnings.filter(w => w !== 'lowMargin' || S.role !== 'kunde').map(w => `<div class="msg w">${esc(msgText('w_' + w, r))}</div>`).join('');
+  const warns = r.warnings.map(w => `<div class="msg w">${esc(msgText('w_' + w, r))}</div>`).join('');
   let body = '';
   if (!r.errors.length) {
     const tiers = [...cfg.bagTiers].sort((a,b) => a.from - b.from), tq = tierQtyNow(), next = tq == null ? null : tiers.find(x => x.from > tq);
@@ -277,7 +274,7 @@ function renderSheet() {
      <tr><td>${r.reverseCharge ? t('rc') : esc(t('vat', {r:num(r.vatRate)}))}</td><td class="n">${esc(money(r.vat, r.currency))}</td></tr>
      <tr class="g"><td>${t('gross')}</td><td class="n">${esc(money(r.gross, r.currency))}</td></tr></tbody></table>
      ${(S.lang === 'en' ? c.noteEN : c.noteDE) ? `<div class="hint">${esc(S.lang === 'en' ? c.noteEN : c.noteDE)}</div>` : ''}`;
-    if (S.role !== 'kunde') {
+    {
       if (r.internal) { const m = r.internal, low = m.marginPct < cfg.minMarginPct;
         body += `<div class="int"><h3>${t('intern')}</h3>
          <table class="tot"><tbody><tr><td>${t('netTotal')} (EUR)</td><td class="n">${esc(money(m.revEUR,'EUR'))}</td></tr><tr><td>${t('costs')}</td><td class="n">${esc(money(m.costs.total,'EUR'))}</td></tr>
@@ -289,15 +286,11 @@ function renderSheet() {
   }
   $('#sheet').innerHTML = `<div class="shead"><div><img src="${LOGO.src}" alt="${esc(cfg.company.name)}"><small>${esc(cfg.company.address)}</small><small>${esc(cfg.company.email)}</small></div><div class="r"><h2>${t('offer')}</h2><small>${t('date')} ${esc(fmtD(today()))}</small><small>${t('valid')} ${esc(fmtD(validUntil()))}</small></div></div>${errs}${warns}${body}`;
   const ok = !r.errors.length;
-  $('#actions').innerHTML = `<button class="btn red" id="bPdf" ${ok ? '' : 'disabled'}>${t('pdf')}</button><button class="btn alt" id="bSave" ${ok || r.errors.includes('qtyMax') ? '' : 'disabled'}>${S.role === 'kunde' ? t('request') : t('save')}</button>`;
+  // Button nicht neu aufbauen: sonst geht ein Klick verloren, der gerade ein Feld verlässt (change-Event)
+  let bp = $('#bPdf'); if (!bp) { $('#actions').innerHTML = `<button class="btn red" id="bPdf"></button>`; bp = $('#bPdf'); }
+  bp.disabled = !ok; bp.textContent = t('pdf');
 }
 
-function renderHist() {
-  const h = $('#vHist'); h.hidden = S.role === 'kunde'; if (h.hidden) return;
-  h.innerHTML = `<h2>${t('hist')}</h2>${S.offers.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${t('no')}</th><th>${t('date')}</th><th>${t('company')}</th><th>${t('model')}</th><th class="n">${t('q')}</th><th class="n">${t('net')}</th><th>Status</th><th></th></tr></thead><tbody>
-   ${S.offers.map((o, k) => `<tr><td>${esc(o.no)}</td><td>${esc(fmtD(new Date(o.createdAt)))}</td><td>${esc(o.cust?.company)}</td><td>${esc(o.model)}</td><td class="n">${esc(num(Array.isArray(o.inp?.items) ? o.inp.items.reduce((a, x) => a + (Number(x.qty) || 0), 0) : o.inp?.qty))}</td><td class="n">${o.net != null ? esc(money(o.net, o.currency)) : '–'}</td><td>${esc(o.status === 'angefragt' ? t('status_req') : t('status_off'))}</td><td><button class="btn alt" data-dup="${k}" style="min-height:36px;padding:6px 12px">${t('dup')}</button></td></tr>`).join('')}
-   </tbody></table></div>` : `<p class="hint">${t('histEmpty')}</p>`}`;
-}
 
 // ---------- Admin ----------
 const getP = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
@@ -325,7 +318,7 @@ function renderAdmin() {
     <div class="card"><h2>${t('a_tiers')}</h2>${edTable('cfg', 'bagTiers', [['from','n'],['disc','n']])}</div>
     <div class="card"><h2>${t('a_ptiers')}</h2>${edTable('cfg', 'printTiers', [['from','n'],['price','n']])}</div></div>
    <div class="card"><h2>${t('a_countries')}</h2>${edTable('cfg', 'countries', [['code','s'],['nameDE','s'],['nameEN','s'],['vat','n'],['currency','s'],['rate','n'],['pallet','n'],['rc','b'],['noteDE','s'],['noteEN','s']])}</div>
-   <div class="card"><h2>${t('a_rules')}</h2><div class="row2">${['qtyMin','qtyMax','maxColors','maxPositions','maxExtraDisc','minMarginPct','setupPrice'].map(k => fld('cfg', k, t('r_' + k), 'n')).join('')}${fld('cfg', 'defaultColor', t('r_defaultColor'))}<div><label for="a_tierBasis">${t('r_tierBasis')}</label><select id="a_tierBasis" data-r="cfg" data-a="tierBasis" data-t="s">${['total','position'].map(v => `<option value="${v}"${(cfg.tierBasis || 'total') === v ? ' selected' : ''}>${t('tb_' + v)}</option>`).join('')}</select></div></div></div>
+   <div class="card"><h2>${t('a_rules')}</h2><div class="row2">${['qtyMin','qtyMax','maxColors','maxExtraDisc','minMarginPct','setupPrice'].map(k => fld('cfg', k, t('r_' + k), 'n')).join('')}${fld('cfg', 'defaultColor', t('r_defaultColor'))}<div><label for="a_tierBasis">${t('r_tierBasis')}</label><select id="a_tierBasis" data-r="cfg" data-a="tierBasis" data-t="s">${['total','position'].map(v => `<option value="${v}"${(cfg.tierBasis || 'total') === v ? ' selected' : ''}>${t('tb_' + v)}</option>`).join('')}</select></div></div></div>
    <div class="card"><h2>${t('a_company')}</h2><div class="row2">${['name','address','email','phone'].map(k => fld('cfg', 'company.' + k, t('f_' + k))).join('')}${fld('cfg', 'company.validityDays', t('f_validityDays'), 'n')}<div></div>
     ${['payDE','payEN','leadDE','leadEN'].map(k => fld('cfg', 'company.' + k, t('f_' + k))).join('')}</div>${fld('cfg', 'legalDE', t('f_legalDE'), 's', true)}${fld('cfg', 'legalEN', t('f_legalEN'), 's', true)}</div>
    ${costs}
@@ -335,10 +328,10 @@ function renderAdmin() {
 function renderAll() {
   document.documentElement.lang = S.lang; $('#tTitle').textContent = t('title'); $('#tBar').textContent = t('bar'); $('#logoTop').src = LOGO.src;
   { const co = S.cfg.company, f = $('#foot'); f.innerHTML = `<b>${esc(co.name)}®</b><span>${esc(co.address)}</span><span>${esc(co.email)}</span>${co.phone ? `<span>${esc(co.phone)}</span>` : ''}<span class="sp"></span><span>${esc(t('p_cfg', {v: S.cfg.version}))}</span>`; } $('#protoNote').textContent = t('proto');
-  $('#roles').innerHTML = ['kunde','vertrieb','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
+  $('#roles').innerHTML = ['vertrieb','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   $('#vCalc').hidden = S.role === 'admin';
-  if (S.role !== 'admin') { renderForm(); renderSheet(); renderHist(); }
+  if (S.role !== 'admin') { renderForm(); renderSheet(); }
   renderAdmin();
 }
 const fixInputs = () => {
@@ -347,20 +340,19 @@ const fixInputs = () => {
   if (!S.inp.items.length) S.inp.items.push({ sku: first, color: '', qty: S.cfg.qtyMin });
   S.inp.items.forEach(it => { if (it.sku !== '') { const p = prodOf(it.sku); if (!p || !p.active) it.sku = first; }
     const cols = colorsOf(prodOf(it.sku)); if (it.color && !cols.includes(it.color)) it.color = cols.includes(S.cfg.defaultColor) ? S.cfg.defaultColor : cols[0] || ''; });
+  S.inp.positions = 1;
   if (!ctry()) S.inp.country = S.cfg.countries[0]?.code; };
 
 // ---------- Events ----------
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.role) { S.role = b.dataset.role; if (S.role !== 'kunde') subHist(); renderAll(); return; }
+  if (b.dataset.role) { S.role = b.dataset.role; renderAll(); return; }
   if (b.dataset.lang) { S.lang = b.dataset.lang; renderAll(); return; }
   if (b.id === 'bPdf') return makePdf();
-  if (b.id === 'bSave') return saveOffer();
   if (b.id === 'kiGo') { applyKi($('#kiIn').value); return; }
   if (b.id === 'kiCopy') { kiCopy(); return; }
   if (b.id === 'addItem') { const last = S.inp.items[S.inp.items.length - 1]; S.inp.items.push({ sku: last?.sku, color: last?.color, qty: S.cfg.qtyMin }); fixInputs(); renderForm(); renderSheet(); document.getElementById('i' + (S.inp.items.length - 1) + '_sku')?.focus(); return; }
   if (b.dataset.rm != null) { S.inp.items.splice(+b.dataset.rm, 1); renderForm(); renderSheet(); return; }
-  if (b.dataset.dup != null) { const o = S.offers[+b.dataset.dup]; S.inp = JSON.parse(JSON.stringify({ ...S.inp, ...(o.inp || {}) })); Object.assign(S.cust, o.cust || {}); fixInputs(); renderAll(); scrollTo({top:0}); return; }
   if (b.dataset.add) { const arr = getP(S.cfg, b.dataset.add); const tpl = arr.length ? JSON.parse(JSON.stringify(arr[arr.length - 1])) : {}; if ('from' in tpl) tpl.from = (tpl.from || 0) + 1; if ('sku' in tpl) { tpl.sku = 'NEU'; tpl.name = 'Neues Modell'; } if ('code' in tpl) tpl.code = 'XX'; arr.push(tpl); S.dirty = true; renderAdmin(); return; }
   if (b.dataset.del) { const ks = b.dataset.del.split('.'), i = +ks.pop(); getP(S.cfg, ks.join('.')).splice(i, 1); S.dirty = true; renderAdmin(); return; }
   if (b.id === 'aReset') { S.cfg = JSON.parse(JSON.stringify(DEFAULT_CFG)); S.dirty = true; fixInputs(); renderAdmin(); return; }
@@ -394,21 +386,6 @@ async function saveCfg() {
   try { await S.db.doc('config/public').set(next); if (S.costs) await S.db.doc('internal/costs').set(JSON.parse(JSON.stringify(S.costs)));
     S.cfg = next; S.dirty = false; toast(t('a_saved', {v: next.version})); renderAdmin();
   } catch (err) { if (err?.code === 'invalid_argument') S.canEdit = false; toast((err?.code || 'Fehler') + ': ' + (err?.message || '')); renderAdmin(); }
-}
-async function saveOffer() {
-  const r = result(); const msg = $('#actMsg');
-  if (!S.cust.company.trim() || !/.+@.+\..+/.test(S.cust.email)) { msg.innerHTML = `<div class="msg e">${t('needCust')}</div>`; return; }
-  if (!S.db) { msg.innerHTML = `<div class="msg w">${t('noDb')}</div>`; return; }
-  const no = newNo(); S.offerNo = no;
-  const doc = { no, createdAt: new Date().toISOString(), status: S.role === 'kunde' ? 'angefragt' : 'erstellt', lang: S.lang, cfgVersion: S.cfg.version,
-    cust: {...S.cust}, model: S.inp.items.map(it => prodOf(it.sku)?.name || it.sku).join(', '), inp: JSON.parse(JSON.stringify(S.inp)), currency: r.currency || null, net: r.errors.length ? null : r.net, gross: r.errors.length ? null : r.gross,
-    lines: r.errors.length ? [] : r.lines.map(l => ({key:l.key, qty:l.qty, unit:l.unit, total:l.total})) };
-  try { await S.db.doc('offers/' + no).set(doc); msg.innerHTML = `<div class="msg i">${esc(t(S.role === 'kunde' ? 'requested' : 'saved', {no}))}</div>`; }
-  catch (err) { msg.innerHTML = `<div class="msg e">${esc(err?.code || 'Fehler')}</div>`; }
-}
-function subHist() {
-  if (S.histSub || !S.db) return;
-  S.histSub = S.db.collection('offers').orderBy('createdAt', 'desc').limit(100).onSnapshot(s => { S.offers = s.docs.map(d => d.data()); renderHist(); }, () => {});
 }
 
 // ---------- PDF ----------
@@ -462,7 +439,6 @@ fixInputs(); renderAll();
   const timer = setTimeout(() => toast(S.lang === 'en' ? 'Configuration not reachable yet – showing defaults.' : 'Konfiguration noch nicht erreichbar – Standardwerte aktiv.'), 10000);
   db.doc('config/public').onSnapshot(s => { clearTimeout(timer); if (s.exists && !S.dirty) { S.cfg = JSON.parse(JSON.stringify(s.data())); fixInputs(); renderAll(); } }, () => clearTimeout(timer));
   db.doc('internal/costs').onSnapshot(s => { if (s.exists && !S.dirty) { S.costs = JSON.parse(JSON.stringify(s.data())); renderAll(); } }, () => {});
-  if (S.role !== 'kunde') subHist();
 })();
 }
 </script>

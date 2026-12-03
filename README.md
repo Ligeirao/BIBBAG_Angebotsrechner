@@ -1,8 +1,12 @@
 # BIBBAG Angebotsrechner (Prototyp)
 
-Web-App, die aus einer oder mehreren Positionen (je Modell, Farbe, Menge), Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet und als PDF ausgibt. Es gibt drei Ansichten (Kunde, Vertrieb, Admin). Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch.
+Web-App, die aus einer oder mehreren Positionen (je Modell, Farbe, Menge), Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet und als PDF ausgibt. Es gibt zwei Ansichten (Vertrieb, Admin). Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch. Online: https://ligeirao.github.io/BIBBAG_Angebotsrechner/
 
 Die Berechnung ist deterministisch und läuft im Code (`src/calc.js`). Eine KI schätzt keine Preise.
+
+## KI-Anfrageassistent (halbautomatisch)
+
+In der Ansicht Vertrieb: Anfrage-Mail einfügen → «Prompt + Mail kopieren» → in Claude einfügen und senden → JSON-Antwort zurück einfügen → «Übernehmen». Der Rechner zeigt Annahmen, fehlende Angaben, Rückfragen und Hinweise zur menschlichen Prüfung. Prompt: `src/prompt_v2.txt` (v2.2).
 
 ## Aufbau
 
@@ -33,9 +37,9 @@ Das Repository ist öffentlich. Echte Herstellkosten deshalb nur lokal in `seed/
 - **PDF:** Wird im Browser mit jsPDF erzeugt. Auf einer eigenen Website (z. B. GitHub Pages) startet der Download direkt; in claude.ai braucht er die Freigabe `downloads`.
 - Die Basis sind **Netto-Listenpreise** je Artikel, gepflegt im Admin. Die Shop-Preise enthalten MwSt. und sind keine Grundlage für die Kalkulation.
 - Taschen: Stückpreis = Listenpreis × (1 − Staffelrabatt − Sonderrabatt), auf Cent bzw. Rappen gerundet, danach × Menge.
-- Der Sonderrabatt kann nur vom Vertrieb gesetzt werden und ist im Admin nach oben begrenzt.
-- Druck: Druckpreis (nach Mengenstaffel) × Anzahl Farben × Anzahl Positionen × Menge.
-- Schablonen: eine je Farbe und Position.
+- Der Sonderrabatt wird vom Vertrieb gesetzt, ist im Admin nach oben begrenzt und erscheint im Angebot getrennt vom Mengenrabatt.
+- Druck: nur Vorderseite. Druckpreis (nach Mengenstaffel) × Anzahl Logofarben × Menge.
+- Schablonen: eine je Logofarbe.
 - Transport: Kartons = Menge / Stück pro Karton, aufgerundet. Paletten = Kartons / Kartons pro Palette, aufgerundet. Die Kosten richten sich nach dem Palettenpreis des Lieferlands.
 - MwSt. je Land. AT mit UID: Reverse Charge mit 0 %. CH: Umrechnung mit dem Kurs aus dem Admin.
 - Unter der Mindestmenge gibt es eine Fehlermeldung, über der Höchstmenge den Hinweis auf eine Individualanfrage.

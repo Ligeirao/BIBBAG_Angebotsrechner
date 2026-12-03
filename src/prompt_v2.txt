@@ -35,8 +35,10 @@ Farbnamen auf Englisch übersetzen (black = schwarz, grey/gray = grau, khaki = k
    [v2.1] Strasse mit Hausnummer in "strasse", PLZ und Ort in "plz_ort"
    übernehmen (Lieferadresse, sonst Absenderadresse). Fehlt die Adresse: null,
    aber nicht in "fehlend" (keine Pflichtangabe).
-6. Logo: Anzahl Farben und Druckpositionen (vorne/hinten = 2). Position nicht
-   genannt -> 1 als Annahme. Farbanzahl nicht genannt -> null + fehlend.
+6. Logo: Anzahl Farben übernehmen; nicht genannt -> null + fehlend.
+   [v2.2] Bedruckt wird nur die Vorderseite: "positionen" ist immer 1.
+   Wünscht der Kunde auch die Rückseite (z. B. "vorne und hinten",
+   "beidseitig"), unter "hinweise" vermerken und eine Rückfrage formulieren.
 7. Gesamtmenge unter 100 oder über 10'000 Stück: unter "hinweise" vermerken
    (über 10'000 = Individualanfrage).
 8. "status": "vollständig" (keine fehlenden Pflichtangaben), "unvollständig"

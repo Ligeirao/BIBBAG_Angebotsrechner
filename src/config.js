@@ -4,7 +4,7 @@ const DEFAULT_CFG = {
   company: { name: 'BIBBAG', address: 'Adresse im Admin pflegen', email: 'vertrieb@bibbag.de', phone: '',
     validityDays: 30, payDE: '30 Tage netto ab Rechnungsdatum', payEN: '30 days net from invoice date',
     leadDE: 'ca. 4–6 Wochen nach Druckfreigabe', leadEN: 'approx. 4–6 weeks after artwork approval' },
-  qtyMin: 100, qtyMax: 10000, tierBasis: 'total', maxColors: 6, maxPositions: 2, maxExtraDisc: 10, minMarginPct: 40, defaultColor: 'schwarz',
+  qtyMin: 100, qtyMax: 10000, tierBasis: 'total', maxColors: 6, maxPositions: 1, maxExtraDisc: 10, minMarginPct: 40, defaultColor: 'schwarz',
   products: [
     { sku: 'BB01',   name: '4ladies',    listNet: 50.38, colors: 'schwarz, grau, blau, pink, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
     { sku: 'BB02M',  name: '4everyone',  listNet: 41.97, colors: 'schwarz, grau, blau, pink, neongelb, kaki', perCarton: 18, cartonsPerPallet: 12, active: true },
