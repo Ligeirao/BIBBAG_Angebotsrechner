@@ -1,12 +1,16 @@
 # BIBBAG Angebotsrechner (Prototyp)
 
-Web-App, die aus einer oder mehreren Positionen (je Modell, Farbe, Menge), Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet und als PDF ausgibt. Es gibt zwei Ansichten (Vertrieb, Admin). Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch. Online: https://ligeirao.github.io/BIBBAG_Angebotsrechner/
+Web-App, die aus einer oder mehreren Positionen (je Modell, Farbe, Menge), Logodruck und Lieferland automatisch ein B2B-Angebot für BIBBAG-Taschen berechnet und als PDF ausgibt. Es gibt drei Bereiche: Vertrieb (Angebot erstellen, speichern, Historie), Kunden (jeder Kunde mit seiner Angebotshistorie) und Admin. Oberfläche und Angebots-PDF gibt es auf Deutsch und Englisch. Online: https://ligeirao.github.io/BIBBAG_Angebotsrechner/
 
 Die Berechnung ist deterministisch und läuft im Code (`src/calc.js`). Eine KI schätzt keine Preise.
 
 ## KI-Anfrageassistent (halbautomatisch)
 
 In der Ansicht Vertrieb: Anfrage-Mail einfügen → «Prompt + Mail kopieren» → in Claude einfügen und senden → JSON-Antwort zurück einfügen → «Übernehmen». Der Rechner zeigt Annahmen, fehlende Angaben, Rückfragen und Hinweise zur menschlichen Prüfung. Prompt: `src/prompt_v2.txt` (v2.2).
+
+## Angebote speichern
+
+«Angebot speichern» legt das Angebot mit Nummer und Datum im Browser ab (localStorage). Die Historie zeigt die letzten Angebote; im Bereich «Kunden» sind die Angebote je Kunde gruppiert (öffnen, PDF erneut erzeugen, löschen). Mit Export/Import (JSON) lassen sich Angebote sichern oder weitergeben. Für den Echtbetrieb gehört die Speicherung in eine Datenbank (z. B. Dataverse).
 
 ## Aufbau
 

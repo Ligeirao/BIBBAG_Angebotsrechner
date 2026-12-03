@@ -64,6 +64,13 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .kirow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kirow .btn{text-decoration:none;display:inline-flex;align-items:center}.ki label{margin-top:12px}
 .pv{font-size:12px;font-weight:600;background:#000;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px}
 .ki{border:1px dashed #999;border-radius:16px;padding:10px 14px;margin:8px 0 4px;background:#fff}.ki summary{font-weight:600;cursor:pointer;min-height:32px}.ki textarea{font:13px ui-monospace,monospace;margin-top:8px}.ki ul{margin:4px 0 6px;padding-left:18px}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}.btn.warn{background:var(--red);border-color:var(--red);color:#fff}
+.acts{white-space:nowrap}.acts .btn+.btn{margin-left:6px}
+.khead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}.khead input{min-height:44px}
+.kcard{padding:0;overflow:hidden}.kcard .scroll{padding:0 20px 16px}
+.krow{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;width:100%;padding:16px 20px;cursor:pointer}
+.krow:focus-visible{outline:2px solid #000;outline-offset:-2px}.kname{flex:1 1 260px;display:flex;flex-direction:column}.kname b{font-size:17px}
+.kname small,.kstat small{color:var(--mute);font-size:13px}.kstat{display:flex;flex-direction:column;min-width:120px}.chev{font-size:18px}
 .card{background:#fff;border-radius:16px;box-shadow:0 2px 24px rgba(0,0,0,.06);padding:18px 20px;margin-bottom:18px}
 foot,footer{display:block;background:#000;color:#fff;padding:28px max(4vw,16px);font-size:14px}
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer b{font-size:16px}footer span{color:#ccc}
@@ -92,7 +99,9 @@ footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28
         <div id="actMsg"></div>
       </div>
     </div>
+    <section id="vHist" style="margin-top:40px"></section>
   </section>
+  <section id="vKunden" hidden></section>
   <section id="vAdmin" hidden></section>
 </main>
 <footer><div class="in" id="foot"></div></footer>
@@ -225,7 +234,7 @@ const T = {
   w_extraCapped:'Sonderrabatt auf {m} % begrenzt.',w_cartonRound:'Verpackt wird in ganzen Kartons. Für volle Kartons: {list}.',items:'Positionen',choose:'– bitte wählen –',e_color:'Bitte für jede Position eine Farbe wählen.',kiTitle:'Anfrage mit KI auslesen',kiStep1:'1. Anfrage-Mail einfügen',kiBack:'Kunde wünscht auch die Rückseite – bedruckt wird nur die Vorderseite. Bitte dem Kunden mitteilen.',kiAddrRule:'Adresse nicht im KI-Ergebnis, per Regel aus der Mail übernommen',kiMailPh:'Text der Kunden-Mail hier einfügen …',kiStep2:'2. Prompt + Mail kopieren',kiOpen:'Claude öffnen ↗',kiHint2:'In Claude in einen neuen Chat einfügen und senden. Die Antwort (JSON) kopieren und unten einfügen.',kiStep3:'3. Antwort von Claude einfügen',kiCopied:'Kopiert – jetzt in Claude einfügen.',kiNoMail:'Bitte zuerst die Anfrage-Mail einfügen.',kiManual:'Kopieren wurde blockiert. Text ist markiert – bitte mit Strg+C (Mac: Cmd+C) kopieren:',kiHint:'JSON aus dem KI-Assistenten (Prompt v2) einfügen. Die Angaben werden ins Formular übernommen – bitte danach prüfen.',kiApply:'Übernehmen',kiErr:'Kein gültiges JSON.',kiCheck:'Menschliche Prüfung nötig',kiStatus:'Status',kiAnn:'Annahmen',kiMiss:'Fehlt',kiAsk:'Rückfragen an den Kunden',kiNote:'Hinweise',kiNoSku:'Position ohne Modell nicht übernommen',addItem:'+ Weiteres Modell',rmItem:'Position entfernen',totalQty:'Gesamtmenge',models:'Modelle',pdfNote:'Diese Vorschau blockiert Downloads. So kommen Sie trotzdem zum PDF:',pdfOpen:'PDF in neuem Tab öffnen',pdfWeb:'Angebotsrechner als eigene Webseite öffnen (dort funktioniert der Download)',r_tierBasis:'Mengenstaffel berechnen nach',tb_total:'Gesamtmenge aller Positionen',tb_position:'Menge je Position',w_lowMargin:'Marge unter {mm} % – bitte prüfen oder freigeben lassen.',
   intern:'Intern – nicht im Kundenangebot',costs:'Herstellkosten gesamt',margin:'Marge',noCosts:'Einkaufspreise nicht verfügbar (fehlende Berechtigung oder keine Kosten für dieses Modell hinterlegt).',
   pdf:'PDF herunterladen',request:'Angebot anfordern',save:'Angebot speichern',saved:'Gespeichert als {no}.',requested:'Danke! Ihre Anfrage {no} ist eingegangen.',needCust:'Bitte Firma und E-Mail angeben.',noDb:'Speichern ist in dieser Ansicht nicht möglich.',
-  hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',status_req:'angefragt',status_off:'erstellt',
+  hist:'Angebotshistorie',histEmpty:'Noch keine gespeicherten Angebote.',dup:'Übernehmen',kunden:'Kunden',o_needCo:'Bitte mindestens die Firma angeben.',o_open:'Öffnen',o_pdf:'PDF',o_del:'Löschen',o_delQ:'Wirklich löschen?',o_kSearch:'Kunde suchen …',o_kCount:'{n} Angebot(e)',o_kSum:'Summe netto',o_kLast:'Letztes Angebot',o_kEmpty:'Noch keine Kunden. Angebote im Bereich Vertrieb speichern – sie erscheinen hier nach Kunde gruppiert.',o_exp:'Exportieren (JSON)',o_imp:'Importieren (JSON)',o_impOk:'{n} Angebot(e) importiert.',o_impErr:'Datei konnte nicht gelesen werden.',o_store:'Angebote werden in diesem Browser gespeichert. Mit Exportieren/Importieren lassen sich Angebote sichern oder an Kolleginnen und Kollegen weitergeben.',o_noStore:'Dieser Browser erlaubt kein dauerhaftes Speichern – Angebote gehen beim Schliessen verloren. Bitte exportieren.',o_models:'Modelle',o_loaded:'Angebot {no} geladen.',o_recent:'zuletzt gespeichert',status_req:'angefragt',status_off:'erstellt',
   a_title:'Adminbereich',a_save:'Konfiguration speichern',a_export:'Als JSON kopieren',a_reset:'Standardwerte laden',a_dirty:'Ungespeicherte Änderungen',a_saved:'Konfiguration v{v} gespeichert.',a_noedit:'Speichern ist nur für Editoren des Artefakts möglich.',
   a_products:'Warenliste und Preise (netto, EUR)',a_tiers:'Mengenstaffel Taschen',a_ptiers:'Mengenstaffel Druck (EUR pro Farbe, Position und Stück)',a_countries:'Länder, MwSt., Währung, Transport (Verkauf je Palette, EUR)',a_rules:'Regeln',a_company:'Firma und Konditionen',a_costs:'Einkaufspreise (intern, EUR)',a_add:'+ Zeile',
   c_sku:'Art.-Nr.',c_name:'Name',c_listNet:'Listenpreis netto',c_colors:'Farben (Komma)',c_perCarton:'Stk./Karton',c_cartonsPerPallet:'Kartons/Palette',c_active:'Aktiv',c_from:'ab Stück',c_disc:'Rabatt %',c_price:'Preis',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'MwSt. %',c_currency:'Währung',c_rate:'Kurs je EUR',c_pallet:'Palette',c_rc:'Reverse Charge',c_noteDE:'Hinweis DE',c_noteEN:'Hinweis EN',
@@ -244,7 +253,7 @@ const T = {
   w_extraCapped:'Special discount capped at {m} %.',w_cartonRound:'Packed in full cartons. For full cartons: {list}.',items:'Items',choose:'– please choose –',e_color:'Please choose a colour for every item.',kiTitle:'Read request with AI',kiStep1:'1. Paste the request email',kiBack:'Customer also wants the back printed – only the front is printed. Please inform the customer.',kiAddrRule:'Address missing in AI result, taken from the email by rule',kiMailPh:'Paste the customer email here …',kiStep2:'2. Copy prompt + email',kiOpen:'Open Claude ↗',kiHint2:'Paste into a new Claude chat and send. Copy the answer (JSON) and paste it below.',kiStep3:'3. Paste Claude\'s answer',kiCopied:'Copied – now paste it into Claude.',kiNoMail:'Please paste the request email first.',kiManual:'Copying was blocked. The text is selected – please copy with Ctrl+C (Mac: Cmd+C):',kiHint:'Paste the JSON from the AI assistant (prompt v2). Values are copied into the form – please review them afterwards.',kiApply:'Apply',kiErr:'Not valid JSON.',kiCheck:'Human review required',kiStatus:'Status',kiAnn:'Assumptions',kiMiss:'Missing',kiAsk:'Questions for the customer',kiNote:'Notes',kiNoSku:'Item without model not imported',addItem:'+ Add another model',rmItem:'Remove item',totalQty:'Total quantity',models:'models',pdfNote:'This preview blocks downloads. To get the PDF anyway:',pdfOpen:'Open PDF in a new tab',pdfWeb:'Open the quote calculator as its own web page (download works there)',r_tierBasis:'Volume tiers based on',tb_total:'Total quantity of all items',tb_position:'Quantity per item',w_lowMargin:'Margin below {mm} % – please check or get approval.',
   intern:'Internal – not shown to customers',costs:'Total cost',margin:'Margin',noCosts:'Purchase prices not available (no permission or no cost entered for this model).',
   pdf:'Download PDF',request:'Request quotation',save:'Save quotation',saved:'Saved as {no}.',requested:'Thank you! Your request {no} has been received.',needCust:'Please enter company and email.',noDb:'Saving is not available in this view.',
-  hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',status_req:'requested',status_off:'created',
+  hist:'Quotation history',histEmpty:'No saved quotations yet.',dup:'Load',kunden:'Customers',o_needCo:'Please enter at least the company.',o_open:'Open',o_pdf:'PDF',o_del:'Delete',o_delQ:'Really delete?',o_kSearch:'Search customer …',o_kCount:'{n} quotation(s)',o_kSum:'Total net',o_kLast:'Latest quotation',o_kEmpty:'No customers yet. Save quotations in the Sales area – they appear here grouped by customer.',o_exp:'Export (JSON)',o_imp:'Import (JSON)',o_impOk:'{n} quotation(s) imported.',o_impErr:'File could not be read.',o_store:'Quotations are stored in this browser. Use export/import to back them up or pass them on to colleagues.',o_noStore:'This browser does not allow permanent storage – quotations are lost when closing. Please export.',o_models:'Models',o_loaded:'Quotation {no} loaded.',o_recent:'last saved',status_req:'requested',status_off:'created',
   a_title:'Admin',a_save:'Save configuration',a_export:'Copy as JSON',a_reset:'Load defaults',a_dirty:'Unsaved changes',a_saved:'Configuration v{v} saved.',a_noedit:'Only editors of this artifact can save.',
   a_products:'Product list and prices (net, EUR)',a_tiers:'Volume tiers, bags',a_ptiers:'Volume tiers, printing (EUR per colour, position and piece)',a_countries:'Countries, VAT, currency, shipping (sale price per pallet, EUR)',a_rules:'Rules',a_company:'Company and terms',a_costs:'Purchase prices (internal, EUR)',a_add:'+ Row',
   c_sku:'SKU',c_name:'Name',c_listNet:'List price net',c_colors:'Colours (comma)',c_perCarton:'Pcs/carton',c_cartonsPerPallet:'Cartons/pallet',c_active:'Active',c_from:'from pcs',c_disc:'Discount %',c_price:'Price',c_code:'Code',c_nameDE:'Name DE',c_nameEN:'Name EN',c_vat:'VAT %',c_currency:'Currency',c_rate:'Rate per EUR',c_pallet:'Pallet',c_rc:'Reverse charge',c_noteDE:'Note DE',c_noteEN:'Note EN',
@@ -257,7 +266,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const $ = s => document.querySelector(s);
 const S = { role:'vertrieb', lang:'de', cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)), costs:null, dirty:false, canEdit:null, db:null, dl:null, offers:[], histSub:null,
   inp:{ items:[{ sku:'BB02M', color:'schwarz', qty:1000 }], print:true, colors:2, positions:1, country:'CH', extraDisc:0, vatId:'' },
-  cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null, ki:null, mail:'' };
+  cust:{ company:'', contact:'', email:'', street:'', city:'' }, offerNo:null, offerDate:null, ki:null, mail:'', ksearch:'', kopen:{}, delArm:null };
 const t = (k, v={}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 const ctry = () => S.cfg.countries.find(c => c.code === S.inp.country);
 const loc = () => S.lang === 'en' ? 'en-GB' : ({CH:'de-CH',AT:'de-AT'}[S.inp.country] || 'de-DE');
@@ -265,7 +274,8 @@ const money = (v, cur) => { try { return new Intl.NumberFormat(loc(), {style:'cu
 const num = v => new Intl.NumberFormat(loc()).format(v);
 const today = () => new Date();
 const fmtD = d => d.toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'de-CH', {day:'2-digit', month:'2-digit', year:'numeric'});
-const validUntil = () => { const d = today(); d.setDate(d.getDate() + Number(S.cfg.company.validityDays || 30)); return d; };
+const offerDay = () => S.offerDate ? new Date(S.offerDate) : today();
+const validUntil = () => { const d = offerDay(); d.setDate(d.getDate() + Number(S.cfg.company.validityDays || 30)); return d; };
 const newNo = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); return `ANG-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
 let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); };
 const prodOf = sku => S.cfg.products.find(p => p.sku === sku);
@@ -393,13 +403,81 @@ function renderSheet() {
       } else body += `<div class="int"><h3>${t('intern')}</h3><div class="hint">${t('noCosts')}</div></div>`;
     }
   }
-  $('#sheet').innerHTML = `<div class="shead"><div><img src="${LOGO.src}" alt="${esc(cfg.company.name)}"><small>${esc(cfg.company.address)}</small><small>${esc(cfg.company.email)}</small></div><div class="r"><h2>${t('offer')}</h2><small>${t('date')} ${esc(fmtD(today()))}</small><small>${t('valid')} ${esc(fmtD(validUntil()))}</small></div></div>${errs}${warns}${body}`;
+  $('#sheet').innerHTML = `<div class="shead"><div><img src="${LOGO.src}" alt="${esc(cfg.company.name)}"><small>${esc(cfg.company.address)}</small><small>${esc(cfg.company.email)}</small></div><div class="r"><h2>${t('offer')}</h2>${S.offerNo ? `<small>${t('no')} ${esc(S.offerNo)}</small>` : ''}<small>${t('date')} ${esc(fmtD(offerDay()))}</small><small>${t('valid')} ${esc(fmtD(validUntil()))}</small></div></div>${errs}${warns}${body}`;
   const ok = !r.errors.length;
   // Button nicht neu aufbauen: sonst geht ein Klick verloren, der gerade ein Feld verlässt (change-Event)
-  let bp = $('#bPdf'); if (!bp) { $('#actions').innerHTML = `<button class="btn red" id="bPdf"></button>`; bp = $('#bPdf'); }
-  bp.disabled = !ok; bp.textContent = t('pdf');
+  let bp = $('#bPdf'); if (!bp) { $('#actions').innerHTML = `<button class="btn red" id="bPdf"></button><button class="btn alt" id="bSave"></button>`; bp = $('#bPdf'); }
+  bp.disabled = !ok; bp.textContent = t('pdf'); const bs = $('#bSave'); bs.disabled = !ok; bs.textContent = t('save');
 }
 
+
+// ---------- Angebote speichern (Browser) ----------
+const OKEY = 'bibbag_angebote_v1';
+let MEM = null; // Rückfall, wenn localStorage fehlt
+const loadOffers = () => { if (MEM) return MEM; try { return JSON.parse(localStorage.getItem(OKEY) || '[]'); } catch { MEM = []; return MEM; } };
+const storeOffers = list => { try { localStorage.setItem(OKEY, JSON.stringify(list)); return true; } catch { MEM = list; return false; } };
+const storeOk = () => { try { localStorage.setItem(OKEY + '_t', '1'); localStorage.removeItem(OKEY + '_t'); return true; } catch { return false; } };
+const custKey = c => String(c?.company || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const sumByCur = list => { const m = {}; list.forEach(o => { if (o.net != null) m[o.currency] = (m[o.currency] || 0) + o.net; }); return Object.entries(m).map(([c, v]) => money(v, c)).join(' · ') || '–'; };
+function saveOffer() {
+  const r = result(), msg = $('#actMsg');
+  if (r.errors.length) return;
+  if (!S.cust.company.trim()) { msg.innerHTML = `<div class="msg e">${t('o_needCo')}</div>`; $('#c_company')?.focus(); return; }
+  const no = newNo(), now = new Date().toISOString();
+  const o = { no, createdAt: now, status: 'erstellt', lang: S.lang, cfgVersion: S.cfg.version, cust: { ...S.cust }, inp: JSON.parse(JSON.stringify(S.inp)), mail: S.mail || '',
+    model: S.inp.items.map(it => prodOf(it.sku)?.name || it.sku).join(', '), qty: r.totalQty, currency: r.currency, net: r.net, gross: r.gross,
+    lines: r.lines.map(l => ({ text: lineText(l, r), qty: l.qty, unit: l.unit, total: l.total })) };
+  const list = loadOffers(); list.unshift(o); const ok = storeOffers(list);
+  S.offerNo = no; S.offerDate = now; renderSheet(); renderHist();
+  msg.innerHTML = `<div class="msg i">${esc(t('saved', { no }))}</div>${ok ? '' : `<div class="msg w">${t('o_noStore')}</div>`}`;
+}
+function openOffer(no, thenPdf) {
+  const o = loadOffers().find(x => x.no === no); if (!o) return;
+  S.inp = JSON.parse(JSON.stringify(o.inp)); S.cust = { company: '', contact: '', email: '', street: '', city: '', ...o.cust }; S.mail = o.mail || ''; S.ki = null;
+  S.offerNo = o.no; S.offerDate = o.createdAt; S.role = 'vertrieb'; fixInputs(); renderAll(); scrollTo({ top: 0 });
+  $('#actMsg').innerHTML = `<div class="msg i">${esc(t('o_loaded', { no }))}</div>`;
+  if (thenPdf) makePdf();
+}
+function deleteOffer(no) { storeOffers(loadOffers().filter(x => x.no !== no)); S.delArm = null; renderHist(); renderKunden(); }
+const offerRows = (list, withCust) => `<div class="scroll"><table class="stack"><thead><tr><th>${t('no')}</th><th>${t('date')}</th>${withCust ? `<th>${t('company')}</th>` : ''}<th>${t('o_models')}</th><th class="n">${t('q')}</th><th class="n">${t('net')}</th><th></th></tr></thead><tbody>
+  ${list.map(o => `<tr><td>${esc(o.no)}</td><td>${esc(fmtD(new Date(o.createdAt)))}</td>${withCust ? `<td>${esc(o.cust?.company)}</td>` : ''}<td>${esc(o.model)}</td><td class="n">${esc(num(o.qty || 0))}</td><td class="n">${o.net != null ? esc(money(o.net, o.currency)) : '–'}</td>
+   <td class="acts"><button class="btn alt sm" data-open="${esc(o.no)}">${t('o_open')}</button><button class="btn alt sm" data-opdf="${esc(o.no)}">${t('o_pdf')}</button><button class="btn alt sm${S.delArm === o.no ? ' warn' : ''}" data-del-o="${esc(o.no)}">${S.delArm === o.no ? t('o_delQ') : t('o_del')}</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+function renderHist() {
+  const h = $('#vHist'); if (!h || S.role !== 'vertrieb') return;
+  const list = loadOffers().slice(0, 15);
+  h.innerHTML = `<h2>${t('hist')} <span class="hint">· ${t('o_recent')}</span></h2>${list.length ? offerRows(list, true) : `<p class="hint">${t('histEmpty')}</p>`}`;
+}
+function renderKunden() {
+  const v = $('#vKunden'); v.hidden = S.role !== 'kunden'; if (v.hidden) return;
+  const groups = {};
+  loadOffers().forEach(o => { const k = custKey(o.cust); if (!k) return; (groups[k] ||= []).push(o); });
+  const q = S.ksearch.trim().toLowerCase();
+  const keys = Object.keys(groups).filter(k => !q || k.includes(q) || groups[k].some(o => [o.cust?.contact, o.cust?.city, o.cust?.email].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => groups[b][0].createdAt.localeCompare(groups[a][0].createdAt));
+  v.innerHTML = `<div class="khead"><h2 style="font-size:32px">${t('kunden')}</h2><div class="sp"></div>
+     <input id="kSearch" placeholder="${esc(t('o_kSearch'))}" value="${esc(S.ksearch)}" style="max-width:280px">
+     <button class="btn alt" id="oExp">${t('o_exp')}</button><label class="btn alt" style="margin:0">${t('o_imp')}<input type="file" id="oImp" accept=".json,application/json" hidden></label></div>
+   <p class="hint">${storeOk() ? t('o_store') : t('o_noStore')}</p><div id="kMsg"></div>
+   ${keys.length ? keys.map(k => { const os = groups[k], c = os[0].cust || {}; const open = S.kopen[k] ?? keys.length <= 3;
+     return `<div class="card kcard"><button class="krow" data-kt="${esc(k)}" aria-expanded="${open}"><span class="kname"><b>${esc(c.company)}</b><small>${esc([c.contact, c.city, c.email].filter(Boolean).join(' · '))}</small></span>
+       <span class="kstat"><small>${t('o_kCount', { n: os.length })}</small><b>${esc(sumByCur(os))}</b></span><span class="kstat"><small>${t('o_kLast')}</small><b>${esc(fmtD(new Date(os[0].createdAt)))}</b></span><span class="chev">${open ? '▾' : '▸'}</span></button>
+       ${open ? offerRows(os, false) : ''}</div>`; }).join('') : `<div class="card"><p class="hint">${t('o_kEmpty')}</p></div>`}`;
+}
+function exportOffers() {
+  const txt = JSON.stringify({ app: 'BIBBAG Angebotsrechner', exportedAt: new Date().toISOString(), offers: loadOffers() }, null, 2), name = 'BIBBAG_Angebote_' + new Date().toISOString().slice(0, 10) + '.json';
+  if (S.dl) { S.dl.save({ filename: name, data: txt }).catch(() => {}); return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch {}
+  if (window.self !== window.top) $('#kMsg').innerHTML = `<div class="msg w">${esc(t('pdfNote'))}</div><textarea rows="6" readonly style="font:12px ui-monospace,monospace">${esc(txt)}</textarea>`;
+}
+async function importOffers(file) {
+  try { const d = JSON.parse(await file.text()); const inc = Array.isArray(d) ? d : d.offers; if (!Array.isArray(inc)) throw 0;
+    const list = loadOffers(), have = new Set(list.map(o => o.no)); let n = 0;
+    inc.forEach(o => { if (o && o.no && o.cust && !have.has(o.no)) { list.push(o); n++; } });
+    list.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))); storeOffers(list); renderKunden();
+    $('#kMsg').innerHTML = `<div class="msg i">${esc(t('o_impOk', { n }))}</div>`;
+  } catch { $('#kMsg').innerHTML = `<div class="msg e">${t('o_impErr')}</div>`; }
+}
 
 // ---------- Admin ----------
 const getP = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
@@ -437,10 +515,11 @@ function renderAdmin() {
 function renderAll() {
   document.documentElement.lang = S.lang; $('#tTitle').textContent = t('title'); $('#tBar').textContent = t('bar'); $('#logoTop').src = LOGO.src;
   { const co = S.cfg.company, f = $('#foot'); f.innerHTML = `<b>${esc(co.name)}®</b><span>${esc(co.address)}</span><span>${esc(co.email)}</span>${co.phone ? `<span>${esc(co.phone)}</span>` : ''}<span class="sp"></span><span>${esc(t('p_cfg', {v: S.cfg.version}))}</span>`; } $('#protoNote').textContent = t('proto');
-  $('#roles').innerHTML = ['vertrieb','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
+  $('#roles').innerHTML = ['vertrieb','kunden','admin'].map(r => `<button data-role="${r}" aria-pressed="${S.role === r}">${t(r)}</button>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
-  $('#vCalc').hidden = S.role === 'admin';
-  if (S.role !== 'admin') { renderForm(); renderSheet(); }
+  $('#vCalc').hidden = S.role !== 'vertrieb';
+  if (S.role === 'vertrieb') { renderForm(); renderSheet(); renderHist(); }
+  renderKunden();
   renderAdmin();
 }
 const fixInputs = () => {
@@ -456,6 +535,12 @@ const fixInputs = () => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.role) { S.role = b.dataset.role; renderAll(); return; }
+  if (b.id === 'bSave') return saveOffer();
+  if (b.dataset.open) return openOffer(b.dataset.open, false);
+  if (b.dataset.opdf) return openOffer(b.dataset.opdf, true);
+  if (b.dataset.delO) { if (S.delArm === b.dataset.delO) deleteOffer(b.dataset.delO); else { S.delArm = b.dataset.delO; renderHist(); renderKunden(); } return; }
+  if (b.dataset.kt != null) { const k = b.dataset.kt; S.kopen[k] = b.getAttribute('aria-expanded') !== 'true'; renderKunden(); return; }
+  if (b.id === 'oExp') return exportOffers();
   if (b.dataset.lang) { S.lang = b.dataset.lang; renderAll(); return; }
   if (b.id === 'bPdf') return makePdf();
   if (b.id === 'kiGo') { applyKi($('#kiIn').value); return; }
@@ -470,6 +555,9 @@ document.addEventListener('click', async e => {
 });
 const onField = e => {
   const el = e.target;
+  if (el.id === 'kSearch') { S.ksearch = el.value; if (e.type === 'input') { renderKunden(); const f = $('#kSearch'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); } return; }
+  if (el.id === 'oImp') { if (e.type === 'change' && el.files[0]) importOffers(el.files[0]); return; }
+  if (el.closest && el.closest('#form') && (el.dataset.f || el.dataset.k || el.dataset.c) && S.offerNo) { S.offerNo = null; S.offerDate = null; }
   if (el.dataset.f) { const it = S.inp.items[+el.dataset.i], f = el.dataset.f; if (!it) return;
     it[f] = f === 'qty' ? (el.value === '' ? '' : Number(el.value)) : el.value;
     if (f === 'sku') { fixInputs(); if (e.type === 'change') renderForm(); }
@@ -511,7 +599,7 @@ async function makePdf() {
   const addr = [S.cust.company, S.cust.contact, S.cust.street, S.cust.city, S.lang === 'en' ? c.nameEN : c.nameDE, S.inp.vatId ? t('vatId') + ': ' + S.inp.vatId : ''].filter(Boolean);
   addr.forEach((l, i) => txt(l, M, y + 5 + i * 5));
   d.setFont('helvetica', 'bold'); d.setFontSize(16); txt(t('offer'), W - M, y + 4, {align:'right'}); d.setFont('helvetica', 'normal'); d.setFontSize(10);
-  [[t('no'), no], [t('date'), fmtD(today())], [t('valid'), fmtD(validUntil())]].forEach(([k, v], i) => txt(k + '  ' + v, W - M, y + 11 + i * 5, {align:'right'}));
+  [[t('no'), no], [t('date'), fmtD(offerDay())], [t('valid'), fmtD(validUntil())]].forEach(([k, v], i) => txt(k + '  ' + v, W - M, y + 11 + i * 5, {align:'right'}));
   y += Math.max(addr.length * 5 + 10, 30);
   const cx = [M, 118, 148, W - M];
   d.setFontSize(9); d.setTextColor(110); txt(t('pos'), cx[0], y); txt(t('q'), cx[1] + 10, y, {align:'right'}); txt(t('unit'), cx[2] + 18, y, {align:'right'}); txt(t('sum'), cx[3], y, {align:'right'});
