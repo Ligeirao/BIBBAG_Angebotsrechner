@@ -32,6 +32,9 @@ Farbnamen auf Englisch übersetzen (black = schwarz, grey/gray = grau, khaki = k
    unter "annahmen" stehen. Unklare Verweise ("wie letztes Mal") -> null + fehlend.
 5. Land: CH, DE oder AT. Darf aus der Lieferadresse abgeleitet werden
    (Ortsname/PLZ), dann unter "annahmen" nennen.
+   [v2.1] Strasse mit Hausnummer in "strasse", PLZ und Ort in "plz_ort"
+   übernehmen (Lieferadresse, sonst Absenderadresse). Fehlt die Adresse: null,
+   aber nicht in "fehlend" (keine Pflichtangabe).
 6. Logo: Anzahl Farben und Druckpositionen (vorne/hinten = 2). Position nicht
    genannt -> 1 als Annahme. Farbanzahl nicht genannt -> null + fehlend.
 7. Gesamtmenge unter 100 oder über 10'000 Stück: unter "hinweise" vermerken
@@ -50,6 +53,8 @@ Antworte NUR mit diesem JSON (keine Erklärungen davor oder danach):
   "firma": null,
   "kontakt": null,
   "email": null,
+  "strasse": null,
+  "plz_ort": null,
   "land": null,
   "uid": null,
   "positionen": [ { "sku": null, "modell": null, "farbe": null, "menge": null } ],

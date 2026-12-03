@@ -240,7 +240,7 @@ function applyKi(txt) {
   if (l.positionen != null) S.inp.positions = Number(l.positionen);
   if (k.land) S.inp.country = k.land;
   S.inp.vatId = k.uid || '';
-  S.cust.company = k.firma || ''; S.cust.contact = k.kontakt || ''; S.cust.email = k.email || '';
+  S.cust.company = k.firma || ''; S.cust.contact = k.kontakt || ''; S.cust.email = k.email || ''; S.cust.street = k.strasse || ''; S.cust.city = k.plz_ort || '';
   S.ki = k; fixInputs(); renderForm(); renderSheet();
 }
 const tierChips = tq => { const tr = [...S.cfg.bagTiers].sort((a,b)=>a.from-b.from);
