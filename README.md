@@ -27,6 +27,7 @@ Jedes gespeicherte Angebot hat einen Status (erstellt, versendet, gewonnen, verl
 | `test/test.js` | 33 Testfälle: Rechenbeispiel aus dem Pflichtenheft, Mischbestellung, Grenzfälle 100, 216, 217 und 10'000 Stück, AT-Reverse-Charge, CHF |
 | `seed/costs.example.json` | **Fiktive** Einkaufspreise für Tests |
 | `src/logo.js`, `assets/bibbag-logo.jpg` | BIBBAG-Logo (eingebettet für App und PDF) |
+| `docs/Benutzerhandbuch_Angebotsrechner.docx` | Benutzerhandbuch (Word) |
 | `build.py` | Baut `index.html` |
 
 ```bash
